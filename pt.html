@@ -39,6 +39,7 @@
       <a href="#features">Recursos</a>
       <a href="#settings">Configurações</a>
       <a href="#behavior">Funcionamento</a>
+      <a href="#travel">Deslocamento</a>
       <a href="#purchase">Preço</a>
       <a href="changes-pt.html">Novidades</a>
       <a href="privacy-pt.html">Privacidade</a>
@@ -107,7 +108,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="Tela de configurações: lista de grupos e grupo Outros" loading="lazy">
+        <img src="assets/img/settings-top-pt.png" width="900" height="2000" alt="Tela de configurações: lista de grupos e grupo Outros" loading="lazy">
         <figcaption>Tela de configurações (com “Outros” aberto)</figcaption>
       </figure>
       <div>
@@ -136,7 +137,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="Tela de configurações: Eventos a serem lidos" loading="lazy">
+        <img src="assets/img/settings-targets-pt.png" width="900" height="2000" alt="Tela de configurações: Eventos a serem lidos" loading="lazy">
         <figcaption>Eventos a serem lidos</figcaption>
       </figure>
       <div>
@@ -155,6 +156,13 @@
           <p>Quando ativado, eventos comuns sem prefixo também são anunciados com o texto que você definir. O conteúdo não é lido: o app só avisa que há um evento.</p>
           <p>Eventos que têm apenas o prefixo de horário de término não são anunciados no horário de início, mesmo com esta opção ativada; são lidos somente no horário de término. (Eventos com prefixo de início e de término são lidos nos dois momentos.)</p>
           <p class="default">Se o texto ficar vazio, é usado o texto padrão (“Confira os detalhes.”).</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>Prefixos que nunca são lidos (separados por vírgula)</h3>
+          <p>Os eventos que começam com esses prefixos nunca são lidos, em nenhuma condição: nem com "Avisar também eventos sem prefixo" ativado, nem se também tiverem um prefixo de leitura ou de horário de término. Esta configuração tem prioridade sobre todas as outras.</p>
+          <p>Use quando um evento não vai mais acontecer, mas você quer mantê-lo na agenda: a leitura para sem excluir o evento. As notificações pelo tempo de deslocamento também o tratam como se não existisse.</p>
+          <p class="default">Vazio por padrão (nada é excluído).</p>
+          <div class="example">Exemplo: defina <code>x:</code> e mude o título do evento para "<code>x:yomical:</code>Dentista". Esse evento não será mais lido.</div>
         </div>
         <div class="setting" id="filter">
           <h3>Filtro de agendas</h3>
@@ -177,13 +185,13 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="Tela de configurações: Forma de leitura" loading="lazy">
+        <img src="assets/img/settings-reading-pt.png" width="900" height="2000" alt="Tela de configurações: Forma de leitura" loading="lazy">
         <figcaption>Forma de leitura</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>Ler também a descrição do evento</h3>
-          <p>Depois do título, lê também o campo de descrição do evento.</p>
+          <p>Depois do título, lê também o campo de descrição do evento. Nos eventos que têm apenas um prefixo de hora de término, a descrição é lida na hora de término (os eventos que também são lidos na hora de início a leem só no início).</p>
         </div>
         <div class="setting" id="read-time">
           <h3>Ler primeiro o horário atual</h3>
@@ -205,7 +213,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="Tela de configurações: Leitura no término" loading="lazy">
+        <img src="assets/img/settings-end-pt.png" width="900" height="2000" alt="Tela de configurações: Leitura no término" loading="lazy">
         <figcaption>Leitura no término</figcaption>
       </figure>
       <div>
@@ -222,7 +230,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="Tela de configurações: Som e vibração" loading="lazy">
+        <img src="assets/img/settings-sound-pt.png" width="900" height="2000" alt="Tela de configurações: Som e vibração" loading="lazy">
         <figcaption>Som e vibração</figcaption>
       </figure>
       <div>
@@ -236,6 +244,14 @@
             <li><b>Somente vibração</b>: avisa só com vibração, sem som.</li>
           </ul>
           <p>“Testar este volume” se repete como uma leitura real, para você conferir como soa. O volume do alarme alterado durante a leitura volta ao normal quando ela termina.</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>Alterar o volume o mínimo possível</h3>
+          <p>Altera o volume o menor número de vezes possível para que assistentes de voz ("Ok Google" ou "Hey Google", "coloque o volume no zero") também funcionem durante a leitura. Com "Usar volume fixo do app", o volume é ajustado só uma vez no início da leitura e não é alterado de novo durante essa leitura.</p>
+          <p>Com "Aumentar o volume gradualmente", o volume pode voltar a subir até atingir o máximo. Se o volume tiver sido colocado no zero quando o YomiCal o altera pela segunda vez ou depois, ele não é mais alterado durante essa leitura.</p>
+          <p>Se você abaixar o volume totalmente durante a leitura, a voz e o som de alarme param nessa leitura, porque em alguns aparelhos fica um som baixo mesmo com o volume de alarme no zero. A tela e a vibração continuam. Na próxima leitura, o volume é ajustado de novo e a leitura é feita normalmente.</p>
+          <p>Ative "Parar também a vibração ao silenciar" para parar também a vibração nesse momento (desativado por padrão, então a vibração continua).</p>
+          <p class="default">Desativado por padrão.</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>Vibrar durante a leitura</h3>
@@ -297,6 +313,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>Avisos pelo tempo de deslocamento (assinatura)</h2>
+    <div class="lead">
+      <p style="margin:0">Se um evento tiver local, o tempo de viagem a partir do ponto de partida é consultado e você também é avisado com essa antecedência (tempo de deslocamento + tempo de preparação). O aviso habitual continua tocando.</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-pt.png" width="900" height="2000" alt="Configurações: Tempo de deslocamento" loading="lazy">
+      <figcaption>Configurações: Tempo de deslocamento</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Como funciona</h3>
+        <ul>
+          <li>Ative no grupo “Tempo de deslocamento” das configurações e escolha o transporte (trem/ônibus, carro, a pé, bicicleta) e o tempo de preparação. É usado o mais rápido dos selecionados.</li>
+          <li>Na hora de sair é lido, por exemplo: “Hora de sair. Cerca de 35 minutos de trem ou ônibus a partir de Casa.”</li>
+          <li>O tempo é calculado com uma <b>consulta de rota de carro (tempo e distância)</b> no Google. No Japão a busca de rotas do Google não fornece horários de trem/ônibus, então trem/ônibus, a pé e bicicleta são <b>estimativas pela distância</b> (a pé até 2 km, bicicleta até 8 km).</li>
+          <li>Se o local não for um endereço ou nome de lugar (sala de reunião, reunião online etc.) ou a consulta falhar, o aviso é dado só no horário habitual.</li>
+          <li>O ponto de partida e o local do evento são enviados ao Google.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Pontos de partida</h3>
+        <ul>
+          <li>Você pode cadastrar vários pontos de partida com nome (tipos: Casa / Trabalho / Outro). Trabalho é o ponto de partida em dias úteis no horário definido.</li>
+          <li>O ponto de partida é escolhido nesta ordem: <b>local do evento anterior</b> (terminado há até 3 horas) → hospedagem da noite anterior (evento de hotel etc.) → ponto escolhido na notificação permanente → localização atual → trabalho / casa.</li>
+          <li>Com o botão “Saída: …” da notificação permanente você escolhe o ponto de partida de hoje (um lugar cadastrado ou a localização atual). No dia seguinte volta a ser automático.</li>
+          <li>Com “Usar a localização atual” ativado, sua localização aproximada é usada a partir de 3 horas antes. Para usá-la com o app fechado, escolha “Permitir o tempo todo”.</li>
+          <li>Se você desativar “Considerar que estou no trabalho no horário de trabalho” (por exemplo, trabalho remoto), considera-se que você sai de casa mesmo no horário de trabalho.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Saídas cedo e viagens longas</h3>
+        <ul>
+          <li>Se for preciso sair antes das 6:00, você é avisado com antecedência no <b>horário de leitura dos eventos de dia inteiro</b> do dia anterior, ex. “Você precisa sair amanhã às 5:40…”. Se a saída for no dia anterior ao evento, o aviso vem nesse horário no dia da saída.</li>
+          <li>Se a saída cair entre 0:00 e 5:00, também se sugere viajar no dia anterior ou pernoitar lá, com uma estimativa como “Se sair hoje à noite às 18:00, chegará por volta das 22:50.”</li>
+          <li>Se no dia anterior você teve um evento perto do destino, considera-se que já está lá e não há aviso de saída.</li>
+          <li>Se a volta de uma viagem longa provavelmente passar da meia-noite, é acrescentado “Você voltará por volta das 1:30 de amanhã.”</li>
+          <li>Eventos com local são consultados até 2 dias antes.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>Eventos que não poderão acontecer</h3>
+        <ul>
+          <li>Eventos que coincidem com o tempo em que você está fora (da saída até a volta) são avisados como possivelmente impossíveis.</li>
+          <li>Eventos sem local, ou com um local como “Sala A”, são considerados no trabalho no horário de trabalho e em casa no resto do tempo. Reuniões online (links do Zoom, Teams etc.) ficam de fora.</li>
+          <li>Você recebe uma notificação uma vez quando são encontrados e, no horário de leitura dos eventos de dia inteiro, é lido por ex. “Hoje você vai para Nagoya, então o que está previsto das 14:00 às 15:00 talvez não possa acontecer.”</li>
+          <li>O aviso de saída acrescenta “Você não voltará a tempo para o que está previsto das 14:00 às 15:00, então não poderá acontecer.”</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Preço</h3>
+        <ul>
+          <li>Os recursos de deslocamento são uma <b>assinatura anual</b> (na primeira vez com 7 dias de teste gratuito). É separada da compra única para ler os eventos.</li>
+          <li>Você pode assinar e gerenciar em “Tempo de deslocamento” nas configurações. O cancelamento é feito na tela de assinaturas do Google Play, e dá para usar até o fim do período.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>Teste grátis e compra</h2>
@@ -307,7 +383,7 @@
           <li>Abaixo de “Iniciar o serviço”, na tela de configurações, aparecem os dias de teste restantes e o botão “Comprar”.</li>
           <li>Você recebe uma notificação <b>3 dias antes, 1 dia antes e quando</b> o teste termina.</li>
           <li>Depois do teste, no horário do evento o app diz apenas “Você tem um evento. Compre o app para ouvir os detalhes.”. O título e os detalhes não são lidos nem mostrados na tela ou nas notificações. Soneca e Parar continuam funcionando.</li>
-          <li>Com uma <b>compra única</b>, os detalhes dos eventos continuam sendo lidos para sempre. Não há assinatura. O preço aparece no botão Comprar.</li>
+          <li>Com uma <b>compra única</b>, os detalhes dos eventos continuam sendo lidos para sempre. Ler os eventos não exige assinatura (só os <a href="#travel">recursos de deslocamento</a> são uma assinatura à parte). O preço aparece no botão Comprar.</li>
           <li>As compras são feitas pelo Google Play. Depois de trocar de celular ou reinstalar o app, a compra é restaurada automaticamente ao abrir a tela de configurações com a mesma Conta do Google.</li>
       </ul>
     </div>

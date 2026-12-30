@@ -39,6 +39,7 @@
       <a href="#features">特点</a>
       <a href="#settings">设置</a>
       <a href="#behavior">工作方式</a>
+      <a href="#travel">移动时间</a>
       <a href="#purchase">购买</a>
       <a href="changes-zh.html">更新记录</a>
       <a href="privacy-zh.html">隐私政策</a>
@@ -107,7 +108,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="设置画面：分组列表和“其他”组" loading="lazy">
+        <img src="assets/img/settings-top-zh.png" width="900" height="2000" alt="设置画面：分组列表和“其他”组" loading="lazy">
         <figcaption>设置画面全貌（展开“其他”时）</figcaption>
       </figure>
       <div>
@@ -136,7 +137,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="设置画面：要朗读的日程" loading="lazy">
+        <img src="assets/img/settings-targets-zh.png" width="900" height="2000" alt="设置画面：要朗读的日程" loading="lazy">
         <figcaption>要朗读的日程</figcaption>
       </figure>
       <div>
@@ -155,6 +156,13 @@
           <p>开启后，没有前缀的普通日程也会用指定的文字通知。不朗读日程内容，只告诉您有日程。</p>
           <p>只带有结束时间前缀的日程，即使开启此选项也不会在开始时间朗读，只在结束时间朗读（同时带有开始和结束前缀的日程两次都会朗读）。</p>
           <p class="default">如果文字留空，则使用默认文字（"请查看详情。"）朗读。</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>不朗读的前缀（以逗号分隔）</h3>
+          <p>以这里指定的文字开头的日程，在任何条件下都不会朗读。即使开启了“也通知没有前缀的日程”，或带有要朗读的前缀、结束时间前缀，也不会朗读。此设置优先级最高。</p>
+          <p>日程取消了但想保留在日历中时，无需删除日程即可停止朗读。在按移动时间提醒中也视为不存在的日程。</p>
+          <p class="default">默认为空（不排除任何日程）。</p>
+          <div class="example">例：设置为 <code>x:</code>，并将日程标题改为“<code>x:yomical:</code>看牙医”，该日程就不会被朗读。</div>
         </div>
         <div class="setting" id="filter">
           <h3>日历筛选</h3>
@@ -177,13 +185,13 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="设置画面：朗读方式" loading="lazy">
+        <img src="assets/img/settings-reading-zh.png" width="900" height="2000" alt="设置画面：朗读方式" loading="lazy">
         <figcaption>朗读方式</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>同时朗读日程详情（说明）</h3>
-          <p>在标题之后，也朗读日程说明栏的内容。</p>
+          <p>在标题之后，也朗读日程说明栏的内容。只有结束时间前缀的日程，会在结束时间朗读说明（在开始时间也会朗读的日程，只在开始时间朗读说明）。</p>
         </div>
         <div class="setting" id="read-time">
           <h3>先朗读当前时间</h3>
@@ -205,7 +213,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="设置画面：结束时间朗读" loading="lazy">
+        <img src="assets/img/settings-end-zh.png" width="900" height="2000" alt="设置画面：结束时间朗读" loading="lazy">
         <figcaption>结束时间朗读</figcaption>
       </figure>
       <div>
@@ -222,7 +230,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="设置画面：声音与振动" loading="lazy">
+        <img src="assets/img/settings-sound-zh.png" width="900" height="2000" alt="设置画面：声音与振动" loading="lazy">
         <figcaption>声音与振动</figcaption>
       </figure>
       <div>
@@ -236,6 +244,14 @@
             <li><b>仅振动</b>：不发出声音，只用振动通知。</li>
           </ul>
           <p>"以此音量试听"会和实际朗读一样重复播放，便于确认听起来的效果。朗读期间更改的闹钟音量会在朗读结束后恢复原状。</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>尽量减少音量变更</h3>
+          <p>为了让语音助手（OK Google、Hey Google）的“把音量调到零”在朗读时也能生效，尽量减少更改音量的时机。在“使用应用固定音量”时，只在开始朗读时设置一次音量，朗读期间不再更改。</p>
+          <p>在“逐渐增大音量”时，达到最大音量之前音量可能会被调回。如果在第二次及以后更改音量时音量已被调为零，则该次朗读期间不再更改音量。</p>
+          <p>朗读时把音量调到最低，该次朗读期间将停止语音和闹钟声。这是因为在某些设备上，即使把闹钟音量调为零，也会残留很小的声音。屏幕显示和振动会继续。下一次朗读时会重新设置音量并照常朗读。</p>
+          <p>开启“静音时也停止振动”后，此时也会停止振动（默认关闭，振动会继续）。</p>
+          <p class="default">默认关闭。</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>朗读时同时振动</h3>
@@ -297,6 +313,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>根据移动时间提醒（订阅）</h2>
+    <div class="lead">
+      <p style="margin:0">日程中填写了地点时，会查询从出发地出发所需的时间，并提前“移动时间＋准备时间”提醒。平时的提醒也照常响起。</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-zh.png" width="900" height="2000" alt="设置画面：移动时间" loading="lazy">
+      <figcaption>设置画面：移动时间</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>工作方式</h3>
+        <ul>
+          <li>在设置的“移动时间”分组中开启，选择交通方式（电车·公交／开车／步行／自行车）和准备时间。使用所选中最快的方式。</li>
+          <li>到出发时间会朗读，例如“该出发了。从家乘电车或公交约35分钟。”</li>
+          <li>所需时间通过 Google 查询一次<b>驾车路线（时间和距离）</b>得出。在日本无法通过 Google 路线搜索获取电车·公交时间，因此电车·公交·步行·自行车是<b>根据距离估算的时间</b>（步行最多2公里，自行车最多8公里）。</li>
+          <li>地点不是地址或设施名称的日程（会议室、在线会议等），或查询失败时，只在平时的时间提醒。</li>
+          <li>出发地和日程地点会发送给 Google。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>出发地</h3>
+        <ul>
+          <li>可以为出发地命名并登记多个（类型：家／公司／其他）。公司是工作日指定时间段的出发地。</li>
+          <li>出发地按以下顺序决定：<b>上一个日程的地点</b>（3小时内结束的日程）→ 前一晚的住宿（酒店等日程）→ 在常驻通知中选择的出发地 → 当前位置 → 公司·家。</li>
+          <li>可通过常驻通知的“出发地：○○”按钮选择今天的出发地（登记的地点·当前位置）。日期变更后恢复自动。</li>
+          <li>开启“按当前位置计算”后，从开始前3小时起使用大致的当前位置。如需在应用关闭时也使用，请将位置权限设为“始终允许”。</li>
+          <li>关闭“工作时间视为在公司”（居家办公等）后，工作时间也视为从家出发。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>清晨出发·远行</h3>
+        <ul>
+          <li>出发早于6点时，会在前一天的<b>全天日程朗读时间</b>提前提醒，例如“明天5:40需要出发……”。在日程前一天出发时，会在出发当天的该时间提醒。</li>
+          <li>出发时间在0点到5点之间时，会建议前一天出发或提前住宿，并附上“如果今晚18:00出发，大约22:50到达。”等估计。</li>
+          <li>如果前一天在目的地附近有日程，视为已提前住宿，不发出出发提醒。</li>
+          <li>远行的返回可能超过午夜时，会加上“返回时间大约是明天1:30。”</li>
+          <li>有地点的日程会查询到2天后。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>无法进行的日程提醒</h3>
+        <ul>
+          <li>与外出期间（从出发到返回）重叠的日程，会提醒可能无法进行。</li>
+          <li>没有地点或地点如“会议室A”的日程，工作时间视为在公司进行，其他时间视为在家进行。在线会议（Zoom、Teams 链接等）除外。</li>
+          <li>发现时通过通知提醒一次，并在当天的全天日程朗读时间朗读“今天要去名古屋，14:00到15:00的日程可能无法进行。”</li>
+          <li>出发提醒会加上“之后14:00到15:00的日程来不及赶回，无法进行。”</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>费用</h3>
+        <ul>
+          <li>移动时间功能是<b>按年订阅</b>（首次有7天免费试用）。与朗读日程的一次性购买分开。</li>
+          <li>可在设置的“移动时间”中购买和管理。取消请在 Google Play 的订阅画面进行，到期前仍可使用。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>免费试用与购买</h2>
@@ -307,7 +383,7 @@
           <li>设置画面的“启动服务”下方会显示剩余试用天数和“购买”按钮。</li>
           <li>在试用期结束<b>前 3 天、前 1 天以及结束时</b>，会通过通知提醒您。</li>
           <li>试用期结束后，到日程时间只会朗读“有日程。购买后将朗读日程内容。”不朗读日程标题和详情，画面和通知中也不显示。稍后提醒和停止仍可使用。</li>
-          <li><b>一次性购买</b>后即可一直朗读日程内容，没有月费。价格显示在购买按钮上。</li>
+          <li><b>一次性购买</b>后即可一直朗读日程内容，朗读日程没有月费（只有<a href="#travel">移动时间功能</a>是另外的订阅）。价格显示在购买按钮上。</li>
           <li>购买通过 Google Play 进行。更换手机或重新安装后，只要使用同一 Google 账号，打开设置画面时会自动恢复购买。</li>
       </ul>
     </div>

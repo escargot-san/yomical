@@ -39,6 +39,7 @@
       <a href="#features">Fonctions</a>
       <a href="#settings">Réglages</a>
       <a href="#behavior">Fonctionnement</a>
+      <a href="#travel">Trajets</a>
       <a href="#purchase">Tarif</a>
       <a href="changes-fr.html">Nouveautés</a>
       <a href="privacy-fr.html">Confidentialité</a>
@@ -107,7 +108,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="Écran des réglages : liste des sections et section Autres" loading="lazy">
+        <img src="assets/img/settings-top-fr.png" width="900" height="2000" alt="Écran des réglages : liste des sections et section Autres" loading="lazy">
         <figcaption>Écran des réglages (section « Autres » ouverte)</figcaption>
       </figure>
       <div>
@@ -136,7 +137,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="Écran des réglages : Événements à lire" loading="lazy">
+        <img src="assets/img/settings-targets-fr.png" width="900" height="2000" alt="Écran des réglages : Événements à lire" loading="lazy">
         <figcaption>Événements à lire</figcaption>
       </figure>
       <div>
@@ -155,6 +156,13 @@
           <p>Si cette option est activée, les événements ordinaires sans préfixe sont aussi annoncés avec le texte de votre choix. Le contenu n'est pas lu : YomiCal signale seulement qu'il y a un événement.</p>
           <p>Les événements qui n'ont qu'un préfixe de fin ne sont pas annoncés à l'heure de début, même si cette option est activée : ils sont lus uniquement à l'heure de fin. (Les événements avec un préfixe de début et un préfixe de fin sont lus aux deux moments.)</p>
           <p class="default">Si le texte est vide, le texte par défaut (« Veuillez consulter les détails. ») est utilisé.</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>Préfixes jamais lus (séparés par des virgules)</h3>
+          <p>Les événements commençant par ces préfixes ne sont jamais lus, quelles que soient les conditions : même si « Annoncer aussi les événements sans préfixe » est activé, ou s’ils ont aussi un préfixe de lecture ou d’heure de fin. Ce réglage est prioritaire sur tous les autres.</p>
+          <p>Utile quand un événement n’a plus lieu mais que vous voulez le garder dans l’agenda : la lecture s’arrête sans supprimer l’événement. Les notifications selon le temps de trajet le traitent aussi comme s’il n’existait pas.</p>
+          <p class="default">Vide par défaut (rien n’est exclu).</p>
+          <div class="example">Exemple : indiquez <code>x:</code> et renommez l’événement en « <code>x:yomical:</code>Dentiste ». Cet événement ne sera plus lu.</div>
         </div>
         <div class="setting" id="filter">
           <h3>Filtre d'agendas</h3>
@@ -177,13 +185,13 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="Écran des réglages : Mode de lecture" loading="lazy">
+        <img src="assets/img/settings-reading-fr.png" width="900" height="2000" alt="Écran des réglages : Mode de lecture" loading="lazy">
         <figcaption>Mode de lecture</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>Lire aussi la description de l'événement</h3>
-          <p>Après le titre, lit aussi le champ de description de l'événement.</p>
+          <p>Après le titre, lit aussi le champ de description de l'événement. Pour les événements qui n'ont qu'un préfixe d'heure de fin, la description est lue à l'heure de fin (les événements aussi lus à l'heure de début ne la lisent qu'au début).</p>
         </div>
         <div class="setting" id="read-time">
           <h3>Annoncer d'abord l'heure actuelle</h3>
@@ -205,7 +213,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="Écran des réglages : Lecture à l'heure de fin" loading="lazy">
+        <img src="assets/img/settings-end-fr.png" width="900" height="2000" alt="Écran des réglages : Lecture à l'heure de fin" loading="lazy">
         <figcaption>Lecture à l'heure de fin</figcaption>
       </figure>
       <div>
@@ -222,7 +230,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="Écran des réglages : Son et vibration" loading="lazy">
+        <img src="assets/img/settings-sound-fr.png" width="900" height="2000" alt="Écran des réglages : Son et vibration" loading="lazy">
         <figcaption>Son et vibration</figcaption>
       </figure>
       <div>
@@ -236,6 +244,14 @@
             <li><b>Vibration uniquement</b> : prévient seulement par vibration, sans son.</li>
           </ul>
           <p>« Tester ce volume » se répète comme une vraie lecture, pour vérifier comment elle s'entend. Le volume d'alarme modifié pendant la lecture est rétabli à la fin.</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>Modifier le volume le moins possible</h3>
+          <p>Modifie le volume le moins souvent possible pour que les assistants vocaux (« OK Google » ou « Hey Google », « mets le volume à zéro ») fonctionnent aussi pendant la lecture. Avec « Utiliser un volume fixe pour l’app », le volume n’est réglé qu’une fois au début de la lecture et n’est plus modifié pendant cette lecture.</p>
+          <p>Avec « Augmenter progressivement le volume », le volume peut remonter jusqu’à atteindre le maximum. Si le volume a été mis à zéro lorsque YomiCal le modifie pour la deuxième fois ou plus, il n’est plus modifié pendant cette lecture.</p>
+          <p>Si vous baissez complètement le volume pendant la lecture, la voix et le son d’alarme s’arrêtent pour cette lecture, car sur certains appareils un léger son reste audible même avec le volume d’alarme à zéro. L’écran et la vibration continuent. À la lecture suivante, le volume est de nouveau réglé et la lecture a lieu normalement.</p>
+          <p>Activez « Arrêter aussi la vibration en mode silencieux » pour arrêter aussi la vibration à ce moment-là (désactivé par défaut : la vibration continue).</p>
+          <p class="default">Désactivé par défaut.</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>Vibrer pendant la lecture</h3>
@@ -297,6 +313,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>Rappels selon le temps de trajet (abonnement)</h2>
+    <div class="lead">
+      <p style="margin:0">Si un événement a un lieu, le temps de trajet depuis le point de départ est recherché et vous êtes aussi prévenu d'autant plus tôt (temps de trajet + temps de préparation). Le rappel habituel sonne toujours.</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-fr.png" width="900" height="2000" alt="Paramètres : Temps de trajet" loading="lazy">
+      <figcaption>Paramètres : Temps de trajet</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Fonctionnement</h3>
+        <ul>
+          <li>Activez-le dans le groupe « Temps de trajet » des paramètres, puis choisissez le transport (train/bus, voiture, à pied, vélo) et le temps de préparation. Le plus rapide des moyens choisis est utilisé.</li>
+          <li>À l'heure du départ, l'app lit par exemple : « C'est l'heure de partir. Environ 35 minutes en train ou en bus depuis Domicile. »</li>
+          <li>Le temps est calculé à partir d'une seule <b>recherche d'itinéraire en voiture (durée et distance)</b> sur Google. Au Japon, la recherche d'itinéraires Google ne fournit pas les horaires de train/bus : train/bus, marche et vélo sont donc des <b>estimations selon la distance</b> (à pied jusqu'à 2 km, à vélo jusqu'à 8 km).</li>
+          <li>Si le lieu n'est pas une adresse ou un nom de lieu (salle de réunion, réunion en ligne, etc.) ou si la recherche échoue, vous n'êtes prévenu qu'à l'heure habituelle.</li>
+          <li>Le point de départ et le lieu de l'événement sont envoyés à Google.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Points de départ</h3>
+        <ul>
+          <li>Vous pouvez enregistrer plusieurs points de départ nommés (types : Domicile / Travail / Autre). Travail est le point de départ les jours ouvrés aux heures définies.</li>
+          <li>Le point de départ est choisi dans cet ordre : <b>le lieu de l'événement précédent</b> (terminé depuis moins de 3 heures) → l'hébergement de la nuit (un événement d'hôtel, etc.) → le point choisi depuis la notification permanente → la position actuelle → travail / domicile.</li>
+          <li>Le bouton « Départ : … » de la notification permanente permet de choisir le point de départ du jour (un lieu enregistré ou votre position actuelle). Il redevient automatique le lendemain.</li>
+          <li>Avec « Utiliser la position actuelle », votre position approximative est utilisée dès 3 heures avant. Pour l'utiliser quand l'app est fermée, choisissez « Toujours autoriser ».</li>
+          <li>Si vous désactivez « Considérer que je suis au travail pendant les heures de travail » (télétravail, etc.), le départ se fait depuis le domicile même pendant les heures de travail.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Départs matinaux et longs trajets</h3>
+        <ul>
+          <li>Si vous devez partir avant 6:00, vous êtes prévenu à l'avance à l'<b>heure de lecture des événements sur la journée</b> la veille, par ex. « Vous devez partir demain à 5:40… ». Si le départ a lieu la veille de l'événement, vous êtes prévenu à cette heure le jour du départ.</li>
+          <li>Si le départ tombe entre 0:00 et 5:00, il est aussi conseillé de voyager la veille ou de dormir sur place, avec une estimation comme « Si vous partez ce soir à 18:00, vous arriverez vers 22:50. »</li>
+          <li>Si vous aviez un événement près de la destination la veille, l'app considère que vous y avez dormi et ne donne pas de rappel de départ.</li>
+          <li>Si le retour d'un long trajet risque de dépasser minuit, l'app ajoute « Vous serez de retour vers 1:30 demain. »</li>
+          <li>Les événements avec un lieu sont vérifiés jusqu'à 2 jours à l'avance.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>Événements impossibles</h3>
+        <ul>
+          <li>Les événements qui chevauchent votre absence (du départ au retour) sont signalés comme risquant de ne pas pouvoir avoir lieu.</li>
+          <li>Les événements sans lieu, ou avec un lieu comme « Salle A », sont supposés avoir lieu au travail pendant les heures de travail et au domicile sinon. Les réunions en ligne (liens Zoom, Teams, etc.) sont exclues.</li>
+          <li>Une notification est envoyée une fois lorsqu'ils sont détectés, et à l'heure de lecture des événements sur la journée l'app lit par ex. « Aujourd'hui, vous vous rendez à Nagoya : ce qui est prévu de 14:00 à 15:00 risque de ne pas pouvoir avoir lieu. »</li>
+          <li>Le rappel de départ ajoute « Vous ne serez pas de retour pour ce qui est prévu de 14:00 à 15:00 : cela ne pourra pas avoir lieu. »</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Tarif</h3>
+        <ul>
+          <li>Les fonctions de trajet sont un <b>abonnement annuel</b> (avec 7 jours d'essai gratuit la première fois). C'est distinct de l'achat unique pour la lecture des événements.</li>
+          <li>Vous pouvez vous abonner et le gérer depuis « Temps de trajet » dans les paramètres. La résiliation se fait dans l'écran des abonnements de Google Play ; vous pouvez l'utiliser jusqu'à la fin de la période.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>Essai gratuit et achat</h2>
@@ -307,7 +383,7 @@
           <li>Sous « Démarrer le service », l'écran des réglages affiche le nombre de jours d'essai restants et un bouton « Acheter ».</li>
           <li>Une notification vous prévient <b>3 jours avant, 1 jour avant et à la fin</b> de l'essai.</li>
           <li>Après l'essai, à l'heure de l'événement, l'app dit seulement « Vous avez un événement. Achetez l'app pour en entendre le détail. ». Le titre et le détail ne sont ni lus ni affichés à l'écran ou dans les notifications. Répéter et Arrêter restent disponibles.</li>
-          <li>Un <b>achat unique</b> permet de continuer à entendre le détail des événements pour toujours. Pas d'abonnement. Le prix est indiqué sur le bouton Acheter.</li>
+          <li>Un <b>achat unique</b> permet de continuer à entendre le détail des événements pour toujours. La lecture des événements ne nécessite pas d'abonnement (seules les <a href="#travel">fonctions de trajet</a> sont un abonnement à part). Le prix est indiqué sur le bouton Acheter.</li>
           <li>Les achats passent par Google Play. Après un changement de téléphone ou une réinstallation, l'achat est restauré automatiquement à l'ouverture de l'écran des réglages avec le même compte Google.</li>
       </ul>
     </div>

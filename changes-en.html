@@ -52,6 +52,30 @@
 <article class="doc">
 <h1>What's New</h1>
 
+<h2>1.5.3</h2>
+<ul>
+  <li>Added the <b>Also stop vibration when silenced</b> option to "Minimize volume changes". When the volume is turned all the way down during reading and the reading is silenced, vibration also stops (off by default, so vibration continues).</li>
+</ul>
+
+<h2>1.5.2</h2>
+<ul>
+  <li>When "Minimize volume changes" is on, turning the volume all the way down during reading now silences the voice and alarm sound for that reading, because on some devices a small sound remains even when the alarm volume is set to zero. The screen and vibration continue.</li>
+  <li>Fixed the volume being turned back up during "Gradually increase volume" after you set it to zero, on devices whose lowest alarm volume is 1.</li>
+</ul>
+
+<h2>1.5.0</h2>
+<ul>
+  <li>Added <b>never-read prefixes</b>. Events starting with these prefixes (e.g. <code>x:</code>) are never read aloud under any condition. Use them to stop reading an event that is no longer happening without deleting it from your calendar (empty by default).</li>
+  <li>Added an <b>option to change the volume as rarely as possible</b>, so that "set the volume to zero" works with voice assistants (OK Google or Hey Google). Only with "Gradually increase volume" may the volume go back up until it reaches the maximum.</li>
+</ul>
+
+<h2>1.4.0</h2>
+<ul>
+  <li>For events with only an end-time prefix (read only at the end time), the description is now read at the end time when "Read event description aloud" is on. Previously it was never read.</li>
+  <li>Added <b>notifications based on travel time</b> (yearly subscription, 7-day free trial the first time). YomiCal looks up the travel time to the event location and also notifies you “travel time + preparation time” earlier. Includes multiple starting points, choosing the starting point from the ongoing notification, advance notices for early departures and long trips, and warnings about events that can’t take place while you are away. See the <a href="en.html#travel">help</a> for details.</li>
+  <li>Fixed the app screen sometimes closing right after opening.</li>
+</ul>
+
 <h2>1.3.9</h2>
 <ul>
   <li>Added support for Android 7.0.</li>

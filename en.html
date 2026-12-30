@@ -39,6 +39,7 @@
       <a href="#features">Features</a>
       <a href="#settings">Settings</a>
       <a href="#behavior">How it works</a>
+      <a href="#travel">Travel</a>
       <a href="#purchase">Pricing</a>
       <a href="changes-en.html">What's New</a>
       <a href="privacy-en.html">Privacy</a>
@@ -108,7 +109,7 @@
     <!-- Overview, language, other -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="Settings screen: list of groups with the Other group open" loading="lazy">
+        <img src="assets/img/settings-top-en.png" width="900" height="2000" alt="Settings screen: list of groups with the Other group open" loading="lazy">
         <figcaption>Settings overview (Other opened)</figcaption>
       </figure>
       <div>
@@ -138,7 +139,7 @@
     <!-- Events to read -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="Settings screen: Events to read" loading="lazy">
+        <img src="assets/img/settings-targets-en.png" width="900" height="2000" alt="Settings screen: Events to read" loading="lazy">
         <figcaption>Events to read</figcaption>
       </figure>
       <div>
@@ -157,6 +158,13 @@
           <p>When on, regular events without a prefix are also announced using a text you set. The event itself isn't read out, only that you have an event.</p>
           <p>Events with only an end-time prefix are not announced at their start time even when this option is on; they are read only at their end time. (Events with both a start and an end prefix are read at both times.)</p>
           <p class="default">If the text is left empty, the default text ("Please check your schedule.") is used.</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>Never-read prefixes (comma separated)</h3>
+          <p>Events starting with these prefixes are never read aloud, under any condition: not even when "Notify events without prefix" is on, or when they also have a reading or end-time prefix. This setting takes priority over all others.</p>
+          <p>Use it when an event is no longer happening but you want to keep it in your calendar: reading stops without deleting the event. Travel-time notifications also treat it as if it did not exist.</p>
+          <p class="default">Empty by default (nothing is excluded).</p>
+          <div class="example">Example: set <code>x:</code> and rename an event to "<code>x:yomical:</code>Dentist". That event will no longer be read aloud.</div>
         </div>
         <div class="setting" id="filter">
           <h3>Calendar filter</h3>
@@ -180,13 +188,13 @@
     <!-- How to read -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="Settings screen: How to read" loading="lazy">
+        <img src="assets/img/settings-reading-en.png" width="900" height="2000" alt="Settings screen: How to read" loading="lazy">
         <figcaption>How to read</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>Read event description aloud</h3>
-          <p>Reads the event's description after the title.</p>
+          <p>Reads the event's description after the title. For events with only an end-time prefix, the description is read at the end time (events that are also read at the start time read it only at the start).</p>
         </div>
         <div class="setting" id="read-time">
           <h3>Read the current time first</h3>
@@ -209,7 +217,7 @@
     <!-- End-time reading, sound & vibration -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="Settings screen: End-time reading" loading="lazy">
+        <img src="assets/img/settings-end-en.png" width="900" height="2000" alt="Settings screen: End-time reading" loading="lazy">
         <figcaption>End-time reading</figcaption>
       </figure>
       <div>
@@ -226,7 +234,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="Settings screen: Sound &amp; vibration" loading="lazy">
+        <img src="assets/img/settings-sound-en.png" width="900" height="2000" alt="Settings screen: Sound &amp; vibration" loading="lazy">
         <figcaption>Sound &amp; vibration</figcaption>
       </figure>
       <div>
@@ -240,6 +248,14 @@
             <li><b>Vibration only</b>: no sound, just vibration.</li>
           </ul>
           <p>"Test volume" plays a sample repeatedly, just like a real read-out, so you can check how it sounds. Any alarm volume changed during a read-out is restored afterwards.</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>Minimize volume changes</h3>
+          <p>Changes the volume as rarely as possible, so that voice assistants ("OK Google" or "Hey Google", "set the volume to zero") also work while YomiCal is reading. With "Use fixed app volume", the volume is set only once when reading starts and is not changed again during that reading.</p>
+          <p>With "Gradually increase volume", the volume may go back up until it reaches the maximum. If the volume has been changed to zero when YomiCal changes it the second time or later, the volume is not changed again during that reading.</p>
+          <p>If you turn the volume all the way down while YomiCal is reading, the voice and alarm sound stop for that reading. This is because on some devices a small sound remains even when the alarm volume is set to zero. The screen and vibration continue. The next reading sets the volume again and is read aloud as usual.</p>
+          <p>Turn on "Also stop vibration when silenced" to stop vibration at that point too (off by default, so vibration continues).</p>
+          <p class="default">Off by default.</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>Vibrate while speaking</h3>
@@ -301,6 +317,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>Notifications based on travel time (subscription)</h2>
+    <div class="lead">
+      <p style="margin:0">When an event has a location, YomiCal looks up the travel time from your starting point and also notifies you that much earlier (travel time + preparation time). Your usual reminder still sounds.</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-en.png" width="900" height="2000" alt="Settings: Travel time" loading="lazy">
+      <figcaption>Settings: Travel time</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>How it works</h3>
+        <ul>
+          <li>Turn it on in the “Travel time” group of the settings, then choose transport (train/bus, car, walking, cycling) and preparation time. The fastest of the selected modes is used.</li>
+          <li>At departure time it reads, for example, “Time to leave. About 35 minutes by train or bus from Home.”</li>
+          <li>Travel time is calculated from one <b>driving route lookup (time and distance)</b> with Google. Google route search does not provide train/bus times in Japan, so train/bus, walking and cycling times are <b>estimates from the distance</b> (walking up to 2 km, cycling up to 8 km).</li>
+          <li>For events whose location is not an address or place name (meeting rooms, online meetings, etc.), or when the lookup fails, you are notified only at the usual time.</li>
+          <li>Your starting point and the event location are sent to Google.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Starting points</h3>
+        <ul>
+          <li>You can register several named starting points (types: Home / Work / Other). Work is the starting point on weekdays during the hours you set.</li>
+          <li>The starting point is chosen in this order: <b>the previous event’s location</b> (ended within 3 hours) → last night’s lodging (a hotel event, etc.) → the starting point chosen from the ongoing notification → current location → work / home.</li>
+          <li>Use the “From: …” button in the ongoing notification to choose today’s starting point (a registered place or your current location). It returns to automatic the next day.</li>
+          <li>With “Use current location” on, your approximate location is used from 3 hours before the event. To use it while the app is closed, set location access to “Allow all the time”.</li>
+          <li>If you turn off “Assume I am at work during work hours” (e.g. when working from home), you are assumed to leave from home even during work hours.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Early departures and long trips</h3>
+        <ul>
+          <li>If you need to leave before 6:00, you are told in advance at the <b>all-day reading time</b> the day before, e.g. “You need to leave tomorrow at 5:40 …”. If you need to leave the day before the event, you are told at that time on the day you leave.</li>
+          <li>If you would have to leave between midnight and 5:00, YomiCal also suggests travelling the day before or staying overnight, and adds an estimate such as “If you leave tonight at 18:00, you will arrive around 22:50.”</li>
+          <li>If you had an event near the destination the day before, YomiCal assumes you stayed overnight and does not give a departure notice.</li>
+          <li>If the return from a long trip is likely to be after midnight, it adds “You will be back around 1:30 tomorrow.”</li>
+          <li>Events with a location are checked up to 2 days ahead.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>Events that can’t take place</h3>
+        <ul>
+          <li>Events that overlap the time you are away (from departure until you are back) are reported as possibly not able to take place.</li>
+          <li>Events without a location, or with a location like “Meeting room A”, are assumed to take place at work during work hours and at home otherwise. Online meetings (Zoom, Teams links, etc.) are excluded.</li>
+          <li>You get a notification once when such events are found, and at that day’s all-day reading time YomiCal reads, e.g. “Today you are travelling to Nagoya, so your plans from 14:00 to 15:00 may not be possible.”</li>
+          <li>The departure notice adds “You won’t be back for your plans from 14:00 to 15:00, so they can’t take place.”</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Price</h3>
+        <ul>
+          <li>The travel-time features are a <b>yearly subscription</b> (with a 7-day free trial the first time). This is separate from the one-time purchase for reading events aloud.</li>
+          <li>You can subscribe and manage it from “Travel time” in the settings. Cancel from the Google Play subscriptions screen; you can keep using it until the end of the period.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>Free trial and purchase</h2>
@@ -311,7 +387,7 @@
           <li>Below “Start service” on the settings screen, the app shows how many trial days are left and a “Purchase” button.</li>
           <li>You are notified <b>3 days before, 1 day before, and when</b> the trial ends.</li>
           <li>After the trial ends, at event time the app only says “You have an event. Purchase the app to hear its details.” Event titles and details are not read aloud or shown on screen or in notifications. Snooze and stop keep working.</li>
-          <li>A <b>one-time purchase</b> keeps event details read aloud for good. There is no subscription. The price is shown on the Purchase button.</li>
+          <li>A <b>one-time purchase</b> keeps event details read aloud for good. Reading events aloud needs no subscription (only the <a href="#travel">travel-time features</a> are a separate subscription). The price is shown on the Purchase button.</li>
           <li>Purchases are handled by Google Play. After switching phones or reinstalling, your purchase is restored automatically when you open the settings screen with the same Google account.</li>
       </ul>
     </div>

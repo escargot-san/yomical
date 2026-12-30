@@ -39,6 +39,7 @@
       <a href="#features">Funktionen</a>
       <a href="#settings">Einstellungen</a>
       <a href="#behavior">Funktionsweise</a>
+      <a href="#travel">Fahrzeit</a>
       <a href="#purchase">Preis</a>
       <a href="changes-de.html">Neuigkeiten</a>
       <a href="privacy-de.html">Datenschutz</a>
@@ -107,7 +108,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="Einstellungen: Gruppenliste und Gruppe Sonstiges" loading="lazy">
+        <img src="assets/img/settings-top-de.png" width="900" height="2000" alt="Einstellungen: Gruppenliste und Gruppe Sonstiges" loading="lazy">
         <figcaption>Einstellungsbildschirm (mit aufgeklappter Gruppe „Sonstiges“)</figcaption>
       </figure>
       <div>
@@ -136,7 +137,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="Einstellungen: Vorzulesende Termine" loading="lazy">
+        <img src="assets/img/settings-targets-de.png" width="900" height="2000" alt="Einstellungen: Vorzulesende Termine" loading="lazy">
         <figcaption>Vorzulesende Termine</figcaption>
       </figure>
       <div>
@@ -155,6 +156,13 @@
           <p>Wenn aktiviert, werden auch normale Termine ohne Präfix mit einem Text deiner Wahl angekündigt. Der Inhalt wird nicht vorgelesen – du erfährst nur, dass ein Termin ansteht.</p>
           <p>Termine, die nur ein Endzeit-Präfix haben, werden auch bei aktivierter Option nicht zur Startzeit angekündigt, sondern nur zur Endzeit vorgelesen. (Termine mit Start- und Endzeit-Präfix werden zu beiden Zeiten vorgelesen.)</p>
           <p class="default">Bleibt der Text leer, wird der Standardtext („Bitte prüfen Sie die Details.“) verwendet.</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>Nie vorzulesende Präfixe (durch Kommas getrennt)</h3>
+          <p>Termine, die mit diesen Präfixen beginnen, werden unter keinen Umständen vorgelesen: auch nicht, wenn „Auch Termine ohne Präfix ankündigen“ aktiviert ist oder sie zusätzlich ein Vorlese- oder Endzeit-Präfix haben. Diese Einstellung hat Vorrang vor allen anderen.</p>
+          <p>Praktisch, wenn ein Termin entfällt, Sie ihn aber im Kalender behalten möchten: Das Vorlesen endet, ohne den Termin zu löschen. Auch die Benachrichtigungen nach Fahrzeit behandeln ihn, als gäbe es ihn nicht.</p>
+          <p class="default">Standardmäßig leer (nichts wird ausgeschlossen).</p>
+          <div class="example">Beispiel: Tragen Sie <code>x:</code> ein und benennen Sie den Termin in „<code>x:yomical:</code>Zahnarzt“ um. Dieser Termin wird nicht mehr vorgelesen.</div>
         </div>
         <div class="setting" id="filter">
           <h3>Kalenderfilter</h3>
@@ -177,13 +185,13 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="Einstellungen: Vorlesen" loading="lazy">
+        <img src="assets/img/settings-reading-de.png" width="900" height="2000" alt="Einstellungen: Vorlesen" loading="lazy">
         <figcaption>Vorlesen</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>Auch die Terminbeschreibung vorlesen</h3>
-          <p>Nach dem Titel wird auch das Beschreibungsfeld des Termins vorgelesen.</p>
+          <p>Nach dem Titel wird auch das Beschreibungsfeld des Termins vorgelesen. Bei Terminen, die nur ein Endzeit-Präfix haben, wird die Beschreibung zur Endzeit vorgelesen (Termine, die auch zur Startzeit vorgelesen werden, lesen sie nur zur Startzeit).</p>
         </div>
         <div class="setting" id="read-time">
           <h3>Zuerst die aktuelle Uhrzeit vorlesen</h3>
@@ -205,7 +213,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="Einstellungen: Vorlesen zum Terminende" loading="lazy">
+        <img src="assets/img/settings-end-de.png" width="900" height="2000" alt="Einstellungen: Vorlesen zum Terminende" loading="lazy">
         <figcaption>Vorlesen zum Terminende</figcaption>
       </figure>
       <div>
@@ -222,7 +230,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="Einstellungen: Ton &amp; Vibration" loading="lazy">
+        <img src="assets/img/settings-sound-de.png" width="900" height="2000" alt="Einstellungen: Ton &amp; Vibration" loading="lazy">
         <figcaption>Ton &amp; Vibration</figcaption>
       </figure>
       <div>
@@ -236,6 +244,14 @@
             <li><b>Nur Vibration</b>: Benachrichtigung nur per Vibration, ohne Ton.</li>
           </ul>
           <p>„Mit dieser Lautstärke testen“ wiederholt sich wie ein echtes Vorlesen, damit du prüfen kannst, wie es klingt. Eine während des Vorlesens geänderte Weckerlautstärke wird danach zurückgesetzt.</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>Lautstärke so selten wie möglich ändern</h3>
+          <p>Ändert die Lautstärke so selten wie möglich, damit Sprachassistenten („OK Google“ oder „Hey Google“, „Lautstärke auf null“) auch während des Vorlesens funktionieren. Bei „Feste App-Lautstärke verwenden“ wird die Lautstärke nur einmal zu Beginn eingestellt und während dieses Vorlesens nicht mehr geändert.</p>
+          <p>Bei „Lautstärke langsam erhöhen“ kann die Lautstärke wieder steigen, bis das Maximum erreicht ist. Wurde die Lautstärke auf null gestellt, wenn YomiCal sie zum zweiten Mal oder später ändert, wird sie während dieses Vorlesens nicht mehr geändert.</p>
+          <p>Wird die Lautstärke beim Vorlesen ganz heruntergedreht, verstummen Stimme und Alarmton für dieses Vorlesen, denn auf manchen Geräten bleibt auch bei Alarmlautstärke null ein leiser Ton. Anzeige und Vibration laufen weiter. Beim nächsten Vorlesen wird die Lautstärke wieder eingestellt und wie gewohnt vorgelesen.</p>
+          <p>Mit „Bei Stummschaltung auch Vibration stoppen“ stoppt dann auch die Vibration (standardmäßig aus, die Vibration läuft also weiter).</p>
+          <p class="default">Standardmäßig aus.</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>Beim Vorlesen vibrieren</h3>
@@ -297,6 +313,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>Erinnerungen nach Fahrzeit (Abo)</h2>
+    <div class="lead">
+      <p style="margin:0">Hat ein Termin einen Ort, wird die Fahrzeit vom Startort ermittelt und Sie werden zusätzlich um „Fahrzeit + Vorbereitungszeit“ früher erinnert. Die übliche Erinnerung ertönt weiterhin.</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-de.png" width="900" height="2000" alt="Einstellungen: Fahrzeit" loading="lazy">
+      <figcaption>Einstellungen: Fahrzeit</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>So funktioniert es</h3>
+        <ul>
+          <li>Schalten Sie es in der Gruppe „Fahrzeit“ der Einstellungen ein und wählen Sie Verkehrsmittel (Bahn/Bus, Auto, zu Fuß, Fahrrad) und Vorbereitungszeit. Das schnellste der gewählten wird verwendet.</li>
+          <li>Zur Abfahrtszeit wird z. B. vorgelesen: „Zeit zum Aufbrechen. Etwa 35 Minuten mit Bahn oder Bus von Zuhause.“</li>
+          <li>Die Fahrzeit wird mit einer <b>Autoroutenabfrage (Zeit und Entfernung)</b> bei Google ermittelt. In Japan liefert die Google-Routensuche keine Bahn-/Buszeiten, daher sind Bahn/Bus, zu Fuß und Fahrrad <b>Schätzungen aus der Entfernung</b> (zu Fuß bis 2 km, Fahrrad bis 8 km).</li>
+          <li>Ist der Ort keine Adresse und kein Ortsname (Besprechungsraum, Online-Meeting usw.) oder schlägt die Abfrage fehl, wird nur zur üblichen Zeit erinnert.</li>
+          <li>Startort und Terminort werden an Google gesendet.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Startorte</h3>
+        <ul>
+          <li>Sie können mehrere benannte Startorte speichern (Arten: Zuhause / Arbeit / Sonstige). Arbeit ist der Startort werktags in der eingestellten Zeit.</li>
+          <li>Der Startort wird in dieser Reihenfolge gewählt: <b>Ort des vorherigen Termins</b> (innerhalb von 3 Stunden beendet) → Unterkunft der Nacht davor (Hoteltermin usw.) → in der dauerhaften Benachrichtigung gewählter Startort → aktueller Standort → Arbeit / Zuhause.</li>
+          <li>Mit der Schaltfläche „Start: …“ in der dauerhaften Benachrichtigung wählen Sie den heutigen Startort (gespeicherter Ort oder aktueller Standort). Am nächsten Tag gilt wieder automatisch.</li>
+          <li>Mit „Aktuellen Standort verwenden“ wird ab 3 Stunden vorher der ungefähre Standort genutzt. Um ihn auch bei geschlossener App zu nutzen, wählen Sie „Immer zulassen“.</li>
+          <li>Wenn Sie „Während der Arbeitszeit bei der Arbeit“ ausschalten (z. B. Homeoffice), wird auch während der Arbeitszeit von zu Hause gestartet.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Frühe Abfahrten und weite Reisen</h3>
+        <ul>
+          <li>Müssen Sie vor 6:00 losfahren, werden Sie am Vortag zur <b>Vorlesezeit ganztägiger Termine</b> vorab erinnert, z. B. „Sie müssen morgen um 5:40 losfahren …“. Liegt die Abfahrt am Tag vor dem Termin, wird zu dieser Zeit am Abfahrtstag erinnert.</li>
+          <li>Fällt die Abfahrt zwischen 0:00 und 5:00, wird auch empfohlen, am Vortag zu reisen oder vorher zu übernachten, mit einer Schätzung wie „Wenn Sie heute Abend um 18:00 losfahren, sind Sie gegen 22:50 dort.“</li>
+          <li>Hatten Sie am Vortag einen Termin in der Nähe des Ziels, wird angenommen, dass Sie dort übernachtet haben, und es gibt keine Abfahrtserinnerung.</li>
+          <li>Kommen Sie von einer weiten Reise wahrscheinlich nach Mitternacht zurück, wird „Sie sind morgen gegen 1:30 zurück.“ ergänzt.</li>
+          <li>Termine mit Ort werden bis zu 2 Tage im Voraus geprüft.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>Nicht mögliche Termine</h3>
+        <ul>
+          <li>Termine, die in die Zeit Ihrer Abwesenheit fallen (von der Abfahrt bis zur Rückkehr), werden als möglicherweise nicht möglich gemeldet.</li>
+          <li>Termine ohne Ort oder mit einem Ort wie „Raum A“ finden während der Arbeitszeit bei der Arbeit und sonst zu Hause statt. Online-Meetings (Zoom-, Teams-Links usw.) sind ausgenommen.</li>
+          <li>Beim Erkennen gibt es einmal eine Benachrichtigung, und zur Vorlesezeit ganztägiger Termine wird z. B. vorgelesen: „Heute reisen Sie nach Nagoya, daher sind die Termine von 14:00 bis 15:00 möglicherweise nicht möglich.“</li>
+          <li>Die Abfahrtserinnerung ergänzt „Sie sind für die Termine von 14:00 bis 15:00 nicht zurück, daher können sie nicht stattfinden.“</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Preis</h3>
+        <ul>
+          <li>Die Fahrzeit-Funktionen sind ein <b>Jahresabo</b> (beim ersten Mal mit 7 Tagen kostenlosem Test). Das ist getrennt vom einmaligen Kauf für das Vorlesen der Termine.</li>
+          <li>Abschließen und verwalten können Sie es unter „Fahrzeit“ in den Einstellungen. Gekündigt wird im Abo-Bildschirm von Google Play; bis zum Ende des Zeitraums bleibt es nutzbar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>Testphase und Kauf</h2>
@@ -307,7 +383,7 @@
           <li>Unter „Dienst starten“ zeigt der Einstellungsbildschirm die verbleibenden Testtage und eine Schaltfläche „Kaufen“.</li>
           <li>Du wirst <b>3 Tage vorher, 1 Tag vorher und bei Ablauf</b> der Testphase per Benachrichtigung erinnert.</li>
           <li>Nach Ablauf der Testphase sagt die App zur Terminzeit nur „Sie haben einen Termin. Kaufen Sie die App, um die Details zu hören.“ Titel und Details werden weder vorgelesen noch auf dem Bildschirm oder in Benachrichtigungen angezeigt. Schlummern und Stopp funktionieren weiterhin.</li>
-          <li>Mit einem <b>einmaligen Kauf</b> werden Termindetails dauerhaft vorgelesen. Es gibt kein Abo. Der Preis steht auf der Schaltfläche „Kaufen“.</li>
+          <li>Mit einem <b>einmaligen Kauf</b> werden Termindetails dauerhaft vorgelesen. Für das Vorlesen der Termine gibt es kein Abo (nur die <a href="#travel">Fahrzeit-Funktionen</a> sind ein separates Abo). Der Preis steht auf der Schaltfläche „Kaufen“.</li>
           <li>Käufe werden über Google Play abgewickelt. Nach einem Gerätewechsel oder einer Neuinstallation wird der Kauf mit demselben Google-Konto automatisch wiederhergestellt, sobald du den Einstellungsbildschirm öffnest.</li>
       </ul>
     </div>

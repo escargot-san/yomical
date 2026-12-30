@@ -39,6 +39,7 @@
       <a href="#features">Funzioni</a>
       <a href="#settings">Impostazioni</a>
       <a href="#behavior">Funzionamento</a>
+      <a href="#travel">Spostamenti</a>
       <a href="#purchase">Prezzo</a>
       <a href="changes-it.html">Novità</a>
       <a href="privacy-it.html">Privacy</a>
@@ -107,7 +108,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="Schermata impostazioni: elenco dei gruppi e gruppo Altro" loading="lazy">
+        <img src="assets/img/settings-top-it.png" width="900" height="2000" alt="Schermata impostazioni: elenco dei gruppi e gruppo Altro" loading="lazy">
         <figcaption>Schermata impostazioni (con «Altro» aperto)</figcaption>
       </figure>
       <div>
@@ -136,7 +137,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="Schermata impostazioni: Eventi da leggere" loading="lazy">
+        <img src="assets/img/settings-targets-it.png" width="900" height="2000" alt="Schermata impostazioni: Eventi da leggere" loading="lazy">
         <figcaption>Eventi da leggere</figcaption>
       </figure>
       <div>
@@ -155,6 +156,13 @@
           <p>Se attivo, anche gli eventi normali senza prefisso vengono annunciati con il testo che scegli. Il contenuto non viene letto: l'app avvisa solo che c'è un evento.</p>
           <p>Gli eventi che hanno solo il prefisso dell'ora di fine non vengono annunciati all'ora di inizio anche se questa opzione è attiva: vengono letti solo all'ora di fine. (Gli eventi con prefisso di inizio e di fine vengono letti in entrambi i momenti.)</p>
           <p class="default">Se il testo è vuoto, viene usato il testo predefinito («Controlla i dettagli.»).</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>Prefissi da non leggere mai (separati da virgole)</h3>
+          <p>Gli eventi che iniziano con questi prefissi non vengono mai letti, in nessuna condizione: nemmeno se "Avvisa anche gli eventi senza prefisso" è attivo o se hanno anche un prefisso di lettura o di ora di fine. Questa impostazione ha la precedenza su tutte le altre.</p>
+          <p>Utile quando un evento non si terrà più ma vuoi tenerlo nel calendario: la lettura si interrompe senza eliminare l’evento. Anche le notifiche in base al tempo di viaggio lo trattano come se non esistesse.</p>
+          <p class="default">Vuoto per impostazione predefinita (non viene escluso nulla).</p>
+          <div class="example">Esempio: imposta <code>x:</code> e rinomina l’evento in "<code>x:yomical:</code>Dentista". Quell’evento non verrà più letto.</div>
         </div>
         <div class="setting" id="filter">
           <h3>Filtro calendari</h3>
@@ -177,13 +185,13 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="Schermata impostazioni: Modalità di lettura" loading="lazy">
+        <img src="assets/img/settings-reading-it.png" width="900" height="2000" alt="Schermata impostazioni: Modalità di lettura" loading="lazy">
         <figcaption>Modalità di lettura</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>Leggi anche la descrizione dell'evento</h3>
-          <p>Dopo il titolo, legge anche il campo descrizione dell'evento.</p>
+          <p>Dopo il titolo, legge anche il campo descrizione dell'evento. Per gli eventi con solo un prefisso dell'ora di fine, la descrizione viene letta all'ora di fine (gli eventi letti anche all'ora di inizio la leggono solo all'inizio).</p>
         </div>
         <div class="setting" id="read-time">
           <h3>Leggi prima l'ora attuale</h3>
@@ -205,7 +213,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="Schermata impostazioni: Lettura all'orario di fine" loading="lazy">
+        <img src="assets/img/settings-end-it.png" width="900" height="2000" alt="Schermata impostazioni: Lettura all'orario di fine" loading="lazy">
         <figcaption>Lettura all'orario di fine</figcaption>
       </figure>
       <div>
@@ -222,7 +230,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="Schermata impostazioni: Suono e vibrazione" loading="lazy">
+        <img src="assets/img/settings-sound-it.png" width="900" height="2000" alt="Schermata impostazioni: Suono e vibrazione" loading="lazy">
         <figcaption>Suono e vibrazione</figcaption>
       </figure>
       <div>
@@ -236,6 +244,14 @@
             <li><b>Solo vibrazione</b>: avvisa solo con la vibrazione, senza suono.</li>
           </ul>
           <p>«Prova questo volume» si ripete come una lettura reale, così puoi verificare come si sente. Il volume della sveglia modificato durante la lettura torna com'era alla fine.</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>Cambia il volume il meno possibile</h3>
+          <p>Cambia il volume il meno spesso possibile, così che gli assistenti vocali ("OK Google" o "Hey Google", "metti il volume a zero") funzionino anche durante la lettura. Con "Usa un volume fisso dell’app", il volume viene impostato una sola volta all’inizio della lettura e non viene più cambiato durante quella lettura.</p>
+          <p>Con "Aumenta gradualmente il volume", il volume può risalire fino a raggiungere il massimo. Se il volume è stato messo a zero quando YomiCal lo cambia per la seconda volta o oltre, non viene più cambiato durante quella lettura.</p>
+          <p>Se abbassi del tutto il volume durante la lettura, la voce e il suono di allarme si fermano per quella lettura, perché su alcuni dispositivi resta un suono lieve anche con il volume della sveglia a zero. Lo schermo e la vibrazione continuano. Alla lettura successiva il volume viene di nuovo impostato e la lettura avviene normalmente.</p>
+          <p>Attiva "Ferma anche la vibrazione quando silenziato" per fermare anche la vibrazione in quel momento (disattivato per impostazione predefinita, quindi la vibrazione continua).</p>
+          <p class="default">Disattivato per impostazione predefinita.</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>Vibra durante la lettura</h3>
@@ -297,6 +313,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>Avvisi in base al tempo di spostamento (abbonamento)</h2>
+    <div class="lead">
+      <p style="margin:0">Se un evento ha un luogo, viene calcolato il tempo di viaggio dal punto di partenza e vieni avvisato anche con quell'anticipo (tempo di spostamento + tempo di preparazione). Il promemoria abituale suona comunque.</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-it.png" width="900" height="2000" alt="Impostazioni: Tempo di spostamento" loading="lazy">
+      <figcaption>Impostazioni: Tempo di spostamento</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Come funziona</h3>
+        <ul>
+          <li>Attivalo nel gruppo «Tempo di spostamento» delle impostazioni e scegli il trasporto (treno/autobus, auto, a piedi, bicicletta) e il tempo di preparazione. Viene usato il più veloce tra quelli scelti.</li>
+          <li>All'ora di partenza viene letto, per esempio: «È ora di partire. Circa 35 minuti in treno o autobus da Casa.»</li>
+          <li>Il tempo viene calcolato con una sola <b>ricerca del percorso in auto (tempo e distanza)</b> su Google. In Giappone la ricerca percorsi di Google non fornisce gli orari di treni/autobus, quindi treno/autobus, a piedi e bicicletta sono <b>stime in base alla distanza</b> (a piedi fino a 2 km, bicicletta fino a 8 km).</li>
+          <li>Se il luogo non è un indirizzo o un nome di luogo (sala riunioni, riunione online ecc.) o la ricerca non riesce, l'avviso arriva solo all'orario abituale.</li>
+          <li>Il punto di partenza e il luogo dell'evento vengono inviati a Google.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Punti di partenza</h3>
+        <ul>
+          <li>Puoi registrare più punti di partenza con un nome (tipi: Casa / Lavoro / Altro). Lavoro è il punto di partenza nei giorni feriali nell'orario impostato.</li>
+          <li>Il punto di partenza viene scelto in quest'ordine: <b>luogo dell'evento precedente</b> (terminato entro 3 ore) → alloggio della notte prima (evento di hotel ecc.) → punto scelto dalla notifica permanente → posizione attuale → lavoro / casa.</li>
+          <li>Con il pulsante «Partenza: …» della notifica permanente scegli il punto di partenza di oggi (un luogo registrato o la posizione attuale). Il giorno dopo torna automatico.</li>
+          <li>Con «Usa la posizione attuale» attivo, viene usata la posizione approssimativa da 3 ore prima. Per usarla con l'app chiusa, scegli «Consenti sempre».</li>
+          <li>Se disattivi «Considera che sono al lavoro durante l'orario di lavoro» (es. lavoro da casa), si considera che parti da casa anche durante l'orario di lavoro.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>Partenze presto e viaggi lunghi</h3>
+        <ul>
+          <li>Se devi partire prima delle 6:00, vieni avvisato in anticipo all'<b>orario di lettura degli eventi di tutto il giorno</b> del giorno prima, es. «Devi partire domani alle 5:40…». Se la partenza è il giorno prima dell'evento, l'avviso arriva a quell'ora nel giorno della partenza.</li>
+          <li>Se la partenza cade tra le 0:00 e le 5:00, viene anche suggerito di viaggiare il giorno prima o di pernottare sul posto, con una stima come «Se parti stasera alle 18:00, arriverai verso le 22:50.»</li>
+          <li>Se il giorno prima avevi un evento vicino alla destinazione, si considera che sei già lì e non c'è avviso di partenza.</li>
+          <li>Se il ritorno da un viaggio lungo probabilmente supera la mezzanotte, viene aggiunto «Tornerai verso le 1:30 di domani.»</li>
+          <li>Gli eventi con un luogo vengono controllati fino a 2 giorni prima.</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>Eventi non possibili</h3>
+        <ul>
+          <li>Gli eventi che si sovrappongono al tempo in cui sei fuori (dalla partenza al ritorno) vengono segnalati come forse non possibili.</li>
+          <li>Gli eventi senza luogo, o con un luogo come «Sala A», si considerano al lavoro durante l'orario di lavoro e a casa negli altri momenti. Le riunioni online (link di Zoom, Teams ecc.) sono escluse.</li>
+          <li>Ricevi una notifica una volta quando vengono trovati e, all'orario di lettura degli eventi di tutto il giorno, viene letto per es. «Oggi vai a Nagoya, quindi gli impegni dalle 14:00 alle 15:00 potrebbero non essere possibili.»</li>
+          <li>L'avviso di partenza aggiunge «Non tornerai in tempo per gli impegni dalle 14:00 alle 15:00, quindi non potranno svolgersi.»</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Prezzo</h3>
+        <ul>
+          <li>Le funzioni di spostamento sono un <b>abbonamento annuale</b> (la prima volta con 7 giorni di prova gratuita). È separato dall'acquisto una tantum per la lettura degli eventi.</li>
+          <li>Puoi abbonarti e gestirlo da «Tempo di spostamento» nelle impostazioni. Si annulla dalla schermata abbonamenti di Google Play e si può usare fino alla fine del periodo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>Prova gratuita e acquisto</h2>
@@ -307,7 +383,7 @@
           <li>Sotto «Avvia il servizio», la schermata impostazioni mostra i giorni di prova rimanenti e il pulsante «Acquista».</li>
           <li>Ricevi una notifica <b>3 giorni prima, 1 giorno prima e alla fine</b> della prova.</li>
           <li>Finita la prova, all'orario dell'evento l'app dice solo «Hai un evento. Acquista l'app per ascoltarne i dettagli.». Titolo e dettagli non vengono letti né mostrati sullo schermo o nelle notifiche. Posticipa e Ferma continuano a funzionare.</li>
-          <li>Con un <b>acquisto una tantum</b> i dettagli degli eventi vengono letti per sempre. Nessun abbonamento. Il prezzo è indicato sul pulsante Acquista.</li>
+          <li>Con un <b>acquisto una tantum</b> i dettagli degli eventi vengono letti per sempre. La lettura degli eventi non richiede abbonamento (solo le <a href="#travel">funzioni di spostamento</a> sono un abbonamento a parte). Il prezzo è indicato sul pulsante Acquista.</li>
           <li>Gli acquisti avvengono tramite Google Play. Dopo un cambio di telefono o una reinstallazione, l'acquisto viene ripristinato automaticamente aprendo la schermata impostazioni con lo stesso account Google.</li>
       </ul>
     </div>

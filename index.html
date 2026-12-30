@@ -39,6 +39,7 @@
       <a href="#features">特徴</a>
       <a href="#settings">設定できる内容</a>
       <a href="#behavior">動作について</a>
+      <a href="#travel">移動時間</a>
       <a href="#purchase">購入</a>
       <a href="changes.html">変更履歴</a>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -107,7 +108,7 @@
     <!-- 全体・言語・その他 -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-top.webp" width="900" height="2000" alt="設定画面：グループの一覧と「その他」グループ" loading="lazy">
+        <img src="assets/img/settings-top-ja.png" width="900" height="2000" alt="設定画面：グループの一覧と「その他」グループ" loading="lazy">
         <figcaption>設定画面の全体（「その他」を開いた状態）</figcaption>
       </figure>
       <div>
@@ -137,7 +138,7 @@
     <!-- 読み上げる予定 -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-targets.webp" width="900" height="2000" alt="設定画面：「読み上げる予定」グループ" loading="lazy">
+        <img src="assets/img/settings-targets-ja.png" width="900" height="2000" alt="設定画面：「読み上げる予定」グループ" loading="lazy">
         <figcaption>読み上げる予定</figcaption>
       </figure>
       <div>
@@ -156,6 +157,13 @@
           <p>オンにすると、プレフィックスがついていない通常の予定も、指定した文章で読み上げます。予定の内容は読み上げず、予定があることだけを知らせます。</p>
           <p>終了時刻プレフィックスだけがついた予定は、このオプションがオンでも開始時刻には読み上げず、終了時刻にだけ読み上げます（開始・終了の両方のプレフィックスがついた予定は両方で読み上げます）。</p>
           <p class="default">文章を空欄にすると、既定の文章（「詳細をご確認ください。」）で読み上げます。</p>
+        </div>
+        <div class="setting" id="silent-prefix">
+          <h3>読み上げないプレフィックス（カンマ区切り）</h3>
+          <p>ここで指定した文字で始まる予定は、どの条件でも読み上げません。「プレフィックスなし予定も通知」がオンでも、読み上げ対象や終了時刻のプレフィックスがついていても読み上げません。この設定は最優先されます。</p>
+          <p>予定がなくなったけれどカレンダーには残しておきたいときに、予定を削除せずに読み上げだけを止められます。移動時間に合わせた通知でも、ない予定として扱います。</p>
+          <p class="default">既定は空欄です（何も除きません）。</p>
+          <div class="example">例：<code>x:</code> と設定し、予定のタイトルを「<code>x:yomical:</code>歯医者」に変えると、その予定は読み上げません。</div>
         </div>
         <div class="setting" id="filter">
           <h3>カレンダーフィルター</h3>
@@ -179,13 +187,13 @@
     <!-- 読み上げ方 -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-reading.webp" width="900" height="2000" alt="設定画面：「読み上げ方」グループ" loading="lazy">
+        <img src="assets/img/settings-reading-ja.png" width="900" height="2000" alt="設定画面：「読み上げ方」グループ" loading="lazy">
         <figcaption>読み上げ方</figcaption>
       </figure>
       <div>
         <div class="setting" id="read-description">
           <h3>予定の詳細（説明文）も読み上げる</h3>
-          <p>タイトルに加えて、予定の説明欄の内容も読み上げます。</p>
+          <p>タイトルに加えて、予定の説明欄の内容も読み上げます。終了時刻プレフィックスだけの予定は、終了時刻に詳細を読み上げます（開始時刻にも読み上げる予定は、開始時刻にだけ読み上げます）。</p>
         </div>
         <div class="setting" id="read-time">
           <h3>読み上げの最初に現在時刻を読み上げる</h3>
@@ -208,7 +216,7 @@
     <!-- 終了時刻の読み上げ・音とバイブ -->
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-end.webp" width="900" height="2000" alt="設定画面：終了時刻の読み上げ" loading="lazy">
+        <img src="assets/img/settings-end-ja.png" width="900" height="2000" alt="設定画面：終了時刻の読み上げ" loading="lazy">
         <figcaption>終了時刻の読み上げ</figcaption>
       </figure>
       <div>
@@ -225,7 +233,7 @@
 
     <div class="settings-group">
       <figure class="shot">
-        <img src="assets/img/settings-sound.webp" width="900" height="2000" alt="設定画面：音とバイブ" loading="lazy">
+        <img src="assets/img/settings-sound-ja.png" width="900" height="2000" alt="設定画面：音とバイブ" loading="lazy">
         <figcaption>音とバイブ</figcaption>
       </figure>
       <div>
@@ -239,6 +247,14 @@
             <li><b>バイブレーションのみ</b>：音は出さず、バイブレーションだけでお知らせします。</li>
           </ul>
           <p>「この音量でテスト再生」で、実際の読み上げと同じように繰り返し再生して、聞こえ方を確認できます。読み上げ中に変更したアラーム音量は、読み上げが終わると元に戻ります。</p>
+        </div>
+        <div class="setting" id="minimize-volume">
+          <h3>音量の変更を最小限にする</h3>
+          <p>音声アシスタント（OK Google や Hey Google）の「ボリュームをゼロにして」が読み上げ中にも効くように、音量を変えるタイミングを最小限にします。「アプリ固定音量を指定」では、読み上げの始めに一度だけ音量を合わせ、その読み上げの間は変えません。</p>
+          <p>「徐々に音量を上げる」では、最大音量に達するまで音量が戻ることがあります。2回目以降の音量の変更のときに音量がゼロに変えられていれば、その読み上げの間は音量を変えません。</p>
+          <p>読み上げ中に音量をいちばん下まで下げると、その読み上げの間は声とアラーム音を止めます。端末によってはアラームの音量をゼロにしても小さな音が残るためです。画面の表示とバイブレーションは続きます。次の読み上げでは、また音量を合わせて読み上げます。</p>
+          <p>「無音になったらバイブも止める」をオンにすると、このとき振動も止めます（既定はオフで、振動は続きます）。</p>
+          <p class="default">既定はオフです。</p>
         </div>
         <div class="setting" id="vibrate">
           <h3>音声再生と同時にバイブレーションを鳴らす</h3>
@@ -300,6 +316,66 @@
     </div>
   </section>
 
+  <section id="travel">
+    <span class="eyebrow">TRAVEL</span>
+    <h2>移動時間に合わせた通知（定期購入）</h2>
+    <div class="lead">
+      <p style="margin:0">予定に場所が入っていると、出発地からの所要時間を調べて「移動時間＋準備時間」だけ前にも知らせます。いつもの通知もそのまま鳴ります。</p>
+    </div>
+    <figure class="shot" style="position:static;max-width:280px;margin:0 auto 24px">
+      <img src="assets/img/settings-travel-ja.png" width="900" height="2000" alt="設定画面：移動時間" loading="lazy">
+      <figcaption>設定画面：移動時間</figcaption>
+    </figure>
+    <div class="op-grid">
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>しくみ</h3>
+        <ul>
+          <li>設定の「移動時間」グループでオンにし、交通手段（電車・バス／車／徒歩／自転車）と準備時間を選びます。選んだ中で一番早いものを使います。</li>
+          <li>出発の時刻になると「出発の時間です。自宅から電車やバスで約35分です。」のように読み上げます。</li>
+          <li>所要時間は Google で<b>車の経路（所要時間と道のりの距離）</b>を1回調べて求めます。日本では Google の経路検索で電車・バスの時刻が取れないため、電車・バス・徒歩・自転車は<b>距離からの目安</b>です（徒歩は2km、自転車は8kmまで）。</li>
+          <li>場所が住所や施設名でない予定（会議室・オンライン会議など）や、調べられなかったときは、いつもの時刻だけに知らせます。</li>
+          <li>出発地と予定の場所が Google に送られます。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>出発地</h3>
+        <ul>
+          <li>出発地は名前を付けて複数登録できます（種類：自宅／職場／その他）。職場は、平日の指定した時間帯の出発地です。</li>
+          <li>出発地は次の順に決めます：<b>直前の予定の場所</b>（3時間以内に終わった予定）→ 前の晩の宿（ホテルなどの予定）→ 常駐通知で選んだ出発地 → 現在地 → 職場・自宅。</li>
+          <li>常駐通知の「出発地: ○○」ボタンから、今日の出発地（登録した場所・現在地）を選べます。日付が変わると自動に戻ります。</li>
+          <li>「現在地から計算する」をオンにすると、開始の3時間前からおおよその現在地を使います。アプリを閉じているときも使うには、位置情報を「常に許可」にしてください。</li>
+          <li>「勤務時間は職場にいるものとする」をオフにすると（在宅勤務など）、勤務時間でも自宅から出発するものとします。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>早朝・遠出のとき</h3>
+        <ul>
+          <li>出発が6時より前になるときは、前の日の<b>終日予定の読み上げ時刻</b>に「明日は5:40に出発です。…」と前もって知らせます。出発が予定の前の日になるときは、出発する日のその時刻に知らせます。</li>
+          <li>出発が0時〜5時になるときは、前の日のうちの移動や前泊もおすすめし、「今夜18:00に出発すると、22:50ごろに着きます。」と目安を添えます。</li>
+          <li>前の日に行き先の近くの予定があれば、前泊しているものとして出発の知らせを出しません。</li>
+          <li>遠出の帰りが日付をまたぎそうなときは「帰りは明日の1:30ごろになります。」と添えます。</li>
+          <li>場所のある予定は2日先まで調べます。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>実施できない予定のお知らせ</h3>
+        <ul>
+          <li>出かけている間（出発から帰りまで）に重なる予定は、実施できない可能性があるとして知らせます。</li>
+          <li>場所のない予定・「会議室A」のような場所の予定は、勤務時間なら職場、それ以外は自宅で行うものとして判断します。オンライン会議（Zoom・Teams などのURL）は対象外です。</li>
+          <li>見つかったときに通知で一度知らせ、その日の終日予定の読み上げ時刻に「今日は名古屋への移動があるため、14:00から15:00の予定は実施できない可能性があります。」と読み上げます。</li>
+          <li>出発の知らせでは「この後の14:00から15:00の予定には戻れないので、実施できません。」と添えます。</li>
+        </ul>
+      </div>
+      <div class="op-card">
+        <h3><span class="op-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>料金</h3>
+        <ul>
+          <li>移動時間の機能は、<b>年額300円の定期購入</b>です（初回は7日間の無料お試しがあります）。予定の読み上げの買い切りとは別です。</li>
+          <li>設定画面の「移動時間」から購入・管理できます。解約は Google Play の定期購入の画面で行い、期限までは使えます。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="purchase">
     <span class="eyebrow">PRICE</span>
     <h2>試用期間と購入</h2>
@@ -310,7 +386,7 @@
           <li>設定画面の「サービスを開始する」の下に、試用期間の残り日数と「購入する」ボタンが表示されます。</li>
           <li>試用期間が終わる<b>3日前・1日前・終了時</b>に、通知でお知らせします。</li>
           <li>試用期間が終わると、予定の時刻に「予定があります。購入すると内容を読み上げます。」とだけ読み上げます。予定のタイトルや詳細は読み上げず、画面や通知にも表示しません。アラーム・スヌーズ・停止はそのまま使えます。</li>
-          <li><b>300円の買い切り</b>で、予定の内容をずっと読み上げます。月額料金はかかりません。</li>
+          <li><b>300円の買い切り</b>で、予定の内容をずっと読み上げます。予定の読み上げに月額料金はかかりません（<a href="#travel">移動時間の機能</a>だけは別の定期購入です）。</li>
           <li>購入は Google Play で行われます。機種変更や再インストールのあとも、同じ Google アカウントなら設定画面を開くと購入が自動で戻ります。</li>
       </ul>
     </div>

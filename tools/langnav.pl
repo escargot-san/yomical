@@ -13,17 +13,17 @@ use strict;
 use warnings;
 binmode STDOUT, ':utf8';
 
-# [言語コード(hreflang), ヘルプのファイル, プライバシーポリシーのファイル, 表示名, 変更履歴のファイル]
+# [言語コード(hreflang), ヘルプのファイル, プライバシーポリシーのファイル, 表示名, 変更履歴のファイル, 利用規約のファイル]
 my @langs = (
-    ['ja',      'index.html', 'privacy.html',    '日本語',       'changes.html'],
-    ['en',      'en.html',    'privacy-en.html', 'English',      'changes-en.html'],
-    ['ko',      'ko.html',    'privacy-ko.html', '한국어',       'changes-ko.html'],
-    ['zh-Hans', 'zh.html',    'privacy-zh.html', '中文（简体）', 'changes-zh.html'],
-    ['es',      'es.html',    'privacy-es.html', 'Español',      'changes-es.html'],
-    ['fr',      'fr.html',    'privacy-fr.html', 'Français',     'changes-fr.html'],
-    ['de',      'de.html',    'privacy-de.html', 'Deutsch',      'changes-de.html'],
-    ['pt',      'pt.html',    'privacy-pt.html', 'Português',    'changes-pt.html'],
-    ['it',      'it.html',    'privacy-it.html', 'Italiano',     'changes-it.html'],
+    ['ja',      'index.html', 'privacy.html',    '日本語',       'changes.html', 'terms.html'],
+    ['en',      'en.html',    'privacy-en.html', 'English',      'changes-en.html', 'terms-en.html'],
+    ['ko',      'ko.html',    'privacy-ko.html', '한국어',       'changes-ko.html', 'terms-ko.html'],
+    ['zh-Hans', 'zh.html',    'privacy-zh.html', '中文（简体）', 'changes-zh.html', 'terms-zh.html'],
+    ['es',      'es.html',    'privacy-es.html', 'Español',      'changes-es.html', 'terms-es.html'],
+    ['fr',      'fr.html',    'privacy-fr.html', 'Français',     'changes-fr.html', 'terms-fr.html'],
+    ['de',      'de.html',    'privacy-de.html', 'Deutsch',      'changes-de.html', 'terms-de.html'],
+    ['pt',      'pt.html',    'privacy-pt.html', 'Português',    'changes-pt.html', 'terms-pt.html'],
+    ['it',      'it.html',    'privacy-it.html', 'Italiano',     'changes-it.html', 'terms-it.html'],
 );
 my $default = 'en';  # x-default（言語が合わないときに案内するページ）
 
@@ -35,7 +35,7 @@ sub replace_block {
     die "$file: marker langnav:$name not found\n" unless $n;
 }
 
-for my $kind (1, 2, 4) {  # 1 = ヘルプ, 2 = プライバシーポリシー, 4 = 変更履歴
+for my $kind (1, 2, 4, 5) {  # 1 = ヘルプ, 2 = プライバシーポリシー, 4 = 変更履歴, 5 = 利用規約
     for my $cur (@langs) {
         my $file = $cur->[$kind];
         open(my $in, '<:encoding(UTF-8)', $file) or die "$file: $!\n";
