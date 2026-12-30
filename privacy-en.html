@@ -51,51 +51,91 @@
 <main>
 <article class="doc">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: October 28, 2026</p>
-<p>YomiCal (the "App") is an Android application provided by an individual developer (the "Developer"). This policy explains what information the App accesses and how it is used. If there is any discrepancy between this English translation and the <a href="privacy.html">Japanese version</a>, the Japanese version prevails.</p>
+<p class="updated">Last updated: December 30, 2026</p>
+<p>YomiCal (the "App") is an Android application provided by an individual developer (the "Developer"). This policy explains what information the App accesses and uses, what it sends outside your device, and how it is stored and deleted. If there is any discrepancy between this English translation and the <a href="privacy.html">Japanese version</a>, the Japanese version prevails.</p>
 
 <h2>1. Information We Access</h2>
 <p>The App accesses the following information:</p>
 <ul>
-  <li><b>Calendar information:</b> The App reads calendar data on your Android device (including events synced from Google Calendar) in order to read it aloud.</li>
+  <li><b>Calendar information:</b> The App reads the title, date and time, location and description of events from the calendar data on your Android device (including events synced from Google Calendar) in order to read them aloud and notify you.</li>
+  <li><b>Location (approximate):</b> Only when the "Travel time" feature uses your current location as the starting point, the App obtains your device's approximate location. The App does not request the precise location permission. If you choose "Allow all the time", the location is also obtained while you are not using the App (in the background) (see Section 2).</li>
+  <li><b>Starting points you register:</b> The names and addresses (or place names) of your home, work and other places that you enter for travel-time calculation.</li>
+  <li><b>Purchase status:</b> The status of the one-time in-app purchase and the subscription, and the start date of the trial period.</li>
   <li><b>Notifications:</b> The App uses the device's notification permission for event notifications and the snooze feature.</li>
 </ul>
+<p>The App does not collect your name, email address, phone number, contacts or device identifiers. It contains no advertising or analytics SDKs.</p>
 
-<h2>2. How Information Is Handled</h2>
+<h2>2. Location and the Travel Time Feature</h2>
+<p>"Notify earlier based on travel time" (available with a subscription; off by default) looks up the travel time from your starting point to the location of an event that has a location, and also notifies you when it is time to leave.</p>
 <ul>
-  <li>Calendar information accessed by the App is processed only on your device and is never sent to or stored on any external server.</li>
-  <li>The App does not share any information with the Developer or with third parties.</li>
-  <li>Text-to-speech (TTS) uses the Android feature built into your device, and the content being read is not sent externally.</li>
-  <li>In-app purchases are made through Google Play. Payment details (such as card numbers) are processed by Google and are never received by the Developer or the App. The App communicates with Google Play only to check whether the purchase has been made.</li>
-  <li>The trial start date and purchase status are stored only on your device.</li>
+  <li><b>Why location is used:</b> Only to calculate the travel time from your current location and tell you when to leave. The location is obtained, from 3 hours before the event starts, only if you turn on "Use current location" in the settings or choose your current location with the "From" button in the ongoing notification.</li>
+  <li><b>Background access:</b> The departure time must be recalculated to match your events even while the App is not open. Therefore, if you allow location access "all the time", the App obtains your current location even while you are not using it. If you do not, only the location obtained when you last opened the settings screen (within 30 minutes) is used.</li>
+  <li><b>Information sent to Google:</b> To obtain the travel time and distance, the App sends the following information directly from your device, over an encrypted connection (HTTPS), to the Routes API (Google Maps Platform) provided by Google LLC:
+    <ul>
+      <li>Starting point: either the latitude and longitude of your current location, the address of a starting point you registered, or the location of the previous event (the text entered in your calendar)</li>
+      <li>Destination: the location of the event (the text entered in your calendar)</li>
+    </ul>
+    The event title, description, date and time, and attendees are not sent. The App receives only the travel time and distance from Google. The information sent is handled in accordance with Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). When communicating, Google receives information needed for the connection, such as your IP address.</li>
+  <li><b>Nothing is sent to the Developer:</b> Your location, addresses and event locations are never sent to the Developer's servers or to any other third party (the Developer has no server that collects information).</li>
 </ul>
 
-<h2>3. Permissions</h2>
+<h2>3. How Information Is Handled</h2>
+<ul>
+  <li>Calendar information is processed on your device. The only calendar information sent outside your device is event locations, when you use the travel time feature (Section 2).</li>
+  <li>The App does not share any information with the Developer.</li>
+  <li>Text-to-speech (TTS) uses the speech engine set on your device (an Android feature). The App does not send the content being read to any outside party. How the speech engine handles it is governed by its provider's policy.</li>
+  <li>In-app purchases and subscriptions are made through Google Play. Payment details (such as card numbers) are processed by Google and are never received by the Developer or the App (Section 6).</li>
+</ul>
+
+<h2>4. Storage on Your Device and Deletion</h2>
+<ul>
+  <li>The following information is stored only in the App's private storage on your device: settings; starting points you registered; the last obtained current location (only one, overwritten by newer ones; locations older than 30 minutes are not used); route results (starting point, destination, travel time and distance; current locations are rounded to about 100 m, and entries are deleted after they are no longer used, after 24 hours); the departure plan for each event; and the trial start date and purchase status.</li>
+  <li>If Android backup is enabled on your device, these settings may be included in the backup in your own Google Account by Android. The Developer cannot see this content.</li>
+  <li><b>How to delete:</b> Uninstalling the App, or clearing the App's storage (data) in Android settings, deletes all of this information from your device. You can delete registered starting points at any time under "Starting points" in the settings screen.</li>
+  <li><b>How to stop:</b> If you turn off "Notify earlier based on travel time" or "Use current location" in the settings screen, or set the App's location permission to "Don't allow" in Android settings, the App no longer obtains your current location. If you turn off "Notify earlier based on travel time", nothing is sent to Google either.</li>
+</ul>
+
+<h2>5. Permissions</h2>
 <p>The App uses Android permissions for the following purposes:</p>
 <ul>
   <li><b>Read calendar:</b> to retrieve events and read them aloud</li>
-  <li><b>Post and manage notifications:</b> for event reminders and the snooze feature</li>
-  <li><b>Run at startup:</b> to keep the read-out feature running after a restart</li>
+  <li><b>Approximate location:</b> to calculate travel time from your current location as the starting point (the App does not use the precise location permission)</li>
+  <li><b>Background location ("Allow all the time"):</b> to calculate the departure time from your current location to match your events even while you are not using the App. All other features work without it</li>
+  <li><b>Internet access:</b> for travel-time calculation (Google Routes API) and to check the purchase status with Google Play</li>
+  <li><b>Post notifications:</b> for event reminders, snooze and the ongoing notification</li>
+  <li><b>Full-screen notifications:</b> to show the read-out screen over the lock screen</li>
+  <li><b>Exact alarms:</b> to read out events exactly on time</li>
   <li><b>Foreground service:</b> to read out events reliably in the background</li>
-  <li><b>Google Play billing:</b> for the in-app purchase and to check whether it has been made</li>
+  <li><b>Run at startup:</b> to keep the read-out feature running after a restart</li>
+  <li><b>Vibration:</b> to vibrate during read-outs</li>
+  <li><b>Prevent sleep:</b> to keep the device from sleeping in the middle of a read-out or a travel-time calculation</li>
+  <li><b>Google Play billing:</b> for the in-app purchase and subscription, and to check whether they have been made</li>
 </ul>
 
-<h2>4. Note on Read-outs</h2>
+<h2>6. Purchases and Subscriptions</h2>
+<ul>
+  <li>The App offers a one-time purchase for the read-out feature and a yearly subscription for the travel time feature. Both are made through Google Play, and payment details are processed by Google.</li>
+  <li>The App communicates with Google Play only to check whether the purchase has been made and whether the subscription is active (when you open the settings screen, and twice a day while subscribed).</li>
+  <li>The trial start date and purchase status are stored only on your device.</li>
+  <li>You can cancel the subscription under "Subscriptions" in Google Play.</li>
+</ul>
+
+<h2>7. Note on Read-outs</h2>
 <p>The App reads the contents of your calendar events aloud. Depending on your surroundings, people nearby may hear what is read. When using the App in public or shared spaces, please be considerate by adjusting the volume or using earphones.</p>
 
-<h2>5. Disclosure to Third Parties</h2>
-<p>The App does not provide user information to third parties for advertising or marketing purposes.</p>
+<h2>8. Disclosure to Third Parties</h2>
+<p>The App does not sell user information or provide it to third parties for advertising or marketing purposes. Information is sent to Google only for the features described in Sections 2 and 6.</p>
 
-<h2>6. Children</h2>
+<h2>9. Children</h2>
 <p>The App does not knowingly collect personal information from children.</p>
 
-<h2>7. Changes to This Policy</h2>
+<h2>10. Changes to This Policy</h2>
 <p>This policy may be changed without notice due to changes in law or new features in the App. The revised policy takes effect when it is posted on this page.</p>
 
-<h2>8. Contact</h2>
+<h2>11. Contact</h2>
 <p>If you have questions about this policy, please contact:</p>
 <ul>
-  <li>Developer: @さん</li>
+  <li>Developer: YomiCal developer (individual)</li>
   <li>Email: <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
 </ul>
 </article>

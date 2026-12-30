@@ -51,51 +51,91 @@
 <main>
 <article class="doc">
 <h1>Política de privacidade</h1>
-<p class="updated">Última atualização: 28 de outubro de 2026</p>
-<p>O YomiCal (o “App”) é um aplicativo Android oferecido por um desenvolvedor individual (o “Desenvolvedor”). Esta política explica quais informações o App acessa e como elas são usadas. Em caso de divergência entre esta tradução e a <a href="privacy.html">versão em japonês</a>, prevalece a versão em japonês.</p>
+<p class="updated">Última atualização: 30 de dezembro de 2026</p>
+<p>O YomiCal (o “App”) é um aplicativo Android oferecido por um desenvolvedor individual (o “Desenvolvedor”). Esta política explica quais informações o App acessa e como as usa, o que envia para fora do dispositivo e como elas são armazenadas e excluídas. Em caso de divergência entre esta tradução e a <a href="privacy.html">versão em japonês</a>, prevalece a versão em japonês.</p>
 
-<h2>1. Informações acessadas</h2>
+<h2>1. Informações que acessamos</h2>
 <p>O App acessa as seguintes informações:</p>
 <ul>
-  <li><b>Informações da agenda:</b> o App lê os dados de agenda do seu dispositivo Android (incluindo eventos sincronizados do Google Agenda) para lê-los em voz alta.</li>
-  <li><b>Notificações:</b> o App usa a permissão de notificações do dispositivo para os avisos de eventos e a função soneca.</li>
+  <li><b>Informações da agenda:</b> o App lê o título, a data e hora, o local e a descrição dos eventos nos dados de agenda do seu dispositivo Android (incluindo eventos sincronizados com o Google Agenda) para lê-los em voz alta e avisar você.</li>
+  <li><b>Localização (aproximada):</b> somente quando a função “Tempo de deslocamento” usa sua localização atual como ponto de partida, o App obtém a localização aproximada do dispositivo. O App não solicita a permissão de localização precisa. Se você escolher “Permitir o tempo todo”, a localização também é obtida quando você não está usando o App (em segundo plano) (seção 2).</li>
+  <li><b>Pontos de partida que você cadastra:</b> os nomes e endereços (ou nomes de lugares) de sua casa, trabalho e outros lugares que você informa para calcular o tempo de deslocamento.</li>
+  <li><b>Status de compra:</b> o status da compra única no App e da assinatura, e a data de início do período de teste.</li>
+  <li><b>Notificações:</b> o App usa a permissão de notificações do dispositivo para os avisos de eventos e a função de soneca.</li>
 </ul>
+<p>O App não coleta seu nome, endereço de e-mail, número de telefone, contatos nem identificadores do dispositivo. Ele não contém SDKs de publicidade ou de análise.</p>
 
-<h2>2. Tratamento das informações</h2>
+<h2>2. Localização e a função de tempo de deslocamento</h2>
+<p>“Avisar mais cedo conforme o tempo de deslocamento” (disponível com uma assinatura; desativada por padrão) calcula o tempo de deslocamento do seu ponto de partida até o local dos eventos que têm um local, e também avisa quando é hora de sair.</p>
 <ul>
-  <li>As informações da agenda acessadas pelo App são processadas apenas no seu dispositivo e nunca são enviadas ou armazenadas em servidores externos.</li>
-  <li>O App não compartilha nenhuma informação com o Desenvolvedor nem com terceiros.</li>
-  <li>A leitura por voz (TTS) usa o recurso do Android integrado ao seu dispositivo, e o conteúdo lido não é enviado para fora.</li>
-  <li>As compras no App são feitas pelo Google Play. Os dados de pagamento (como o número do cartão) são processados pelo Google e nunca são recebidos pelo Desenvolvedor nem pelo App. O App se comunica com o Google Play apenas para verificar se a compra foi feita.</li>
-  <li>A data de início do teste e o status da compra são armazenados apenas no seu dispositivo.</li>
+  <li><b>Para que a localização é usada:</b> somente para calcular o tempo de deslocamento a partir da sua localização atual e avisar o horário de saída. A localização é obtida, a partir de 3 horas antes do início do evento, somente se você ativar “Usar a localização atual” nas configurações ou escolher sua localização atual com o botão “Saída” da notificação permanente.</li>
+  <li><b>Acesso em segundo plano:</b> o horário de saída precisa ser recalculado conforme seus eventos mesmo quando o App não está aberto. Por isso, se você permitir a localização “o tempo todo”, o App obtém sua localização atual mesmo quando você não o está usando. Caso contrário, só é usada a localização obtida na última vez que você abriu a tela de configurações (dentro de 30 minutos).</li>
+  <li><b>Informações enviadas ao Google:</b> para obter o tempo de deslocamento e a distância, o App envia diretamente do seu dispositivo, por uma conexão criptografada (HTTPS), as seguintes informações para a Routes API (Google Maps Platform) fornecida pela Google LLC:
+    <ul>
+      <li>Ponto de partida: a latitude e longitude da sua localização atual, o endereço de um ponto de partida cadastrado ou o local do evento anterior (o texto digitado na sua agenda)</li>
+      <li>Destino: o local do evento (o texto digitado na sua agenda)</li>
+    </ul>
+    O título, a descrição, a data e hora e os participantes do evento não são enviados. O App recebe do Google apenas o tempo de deslocamento e a distância. As informações enviadas são tratadas de acordo com a Política de Privacidade do Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Durante a comunicação, o Google recebe as informações necessárias para a conexão, como seu endereço IP.</li>
+  <li><b>Nada é enviado ao Desenvolvedor:</b> sua localização, seus endereços e os locais dos eventos nunca são enviados a servidores do Desenvolvedor nem a outros terceiros (o Desenvolvedor não tem nenhum servidor que colete informações).</li>
 </ul>
 
-<h2>3. Permissões</h2>
-<p>O App usa permissões do Android para as seguintes finalidades:</p>
+<h2>3. Como as informações são tratadas</h2>
+<ul>
+  <li>As informações da agenda são processadas no seu dispositivo. Só os locais dos eventos são enviados para fora, quando você usa a função de tempo de deslocamento (seção 2).</li>
+  <li>O App não compartilha nenhuma informação com o Desenvolvedor.</li>
+  <li>A leitura em voz alta (TTS) usa o mecanismo de voz configurado no seu dispositivo (um recurso do Android). O App não envia o conteúdo lido para fora. O tratamento pelo mecanismo de voz segue a política do seu fornecedor.</li>
+  <li>As compras no App e as assinaturas são feitas pelo Google Play. Os dados de pagamento (como números de cartão) são processados pelo Google e nunca são recebidos pelo Desenvolvedor nem pelo App (seção 6).</li>
+</ul>
+
+<h2>4. Armazenamento no dispositivo e exclusão</h2>
+<ul>
+  <li>As seguintes informações são armazenadas apenas no armazenamento privado do App no seu dispositivo: configurações; pontos de partida cadastrados; a última localização atual obtida (apenas uma, substituída pela mais recente; as com mais de 30 minutos não são usadas); resultados de rotas (ponto de partida, destino, tempo de deslocamento e distância; a localização atual é arredondada para cerca de 100 m, e as entradas são excluídas quando deixam de ser usadas, após 24 horas); o plano de saída de cada evento; e a data de início do teste e o status de compra.</li>
+  <li>Se o backup do Android estiver ativado no seu dispositivo, o Android pode incluir essas configurações no backup da sua própria Conta do Google. O Desenvolvedor não pode ver esse conteúdo.</li>
+  <li><b>Como excluir:</b> desinstalar o App, ou limpar o armazenamento (dados) do App nas configurações do Android, exclui todas essas informações do dispositivo. Você pode excluir os pontos de partida cadastrados a qualquer momento em “Pontos de partida” na tela de configurações.</li>
+  <li><b>Como interromper:</b> se você desativar “Avisar mais cedo conforme o tempo de deslocamento” ou “Usar a localização atual” na tela de configurações, ou definir a permissão de localização do App como “Não permitir” nas configurações do Android, o App deixa de obter sua localização atual. Se você desativar “Avisar mais cedo conforme o tempo de deslocamento”, nada mais é enviado ao Google.</li>
+</ul>
+
+<h2>5. Permissões</h2>
+<p>O App usa permissões do Android para os seguintes fins:</p>
 <ul>
   <li><b>Ler a agenda:</b> para obter os eventos e lê-los em voz alta</li>
-  <li><b>Publicar e gerenciar notificações:</b> para os lembretes de eventos e a função soneca</li>
-  <li><b>Executar na inicialização:</b> para manter a leitura funcionando após reiniciar</li>
+  <li><b>Localização aproximada:</b> para calcular o tempo de deslocamento usando sua localização atual como ponto de partida (o App não usa a permissão de localização precisa)</li>
+  <li><b>Localização em segundo plano (“Permitir o tempo todo”):</b> para calcular o horário de saída a partir da sua localização atual conforme seus eventos, mesmo quando você não está usando o App. Todas as outras funções funcionam sem ela</li>
+  <li><b>Acesso à internet:</b> para o cálculo do tempo de deslocamento (Google Routes API) e para verificar o status de compra no Google Play</li>
+  <li><b>Enviar notificações:</b> para lembretes de eventos, soneca e a notificação permanente</li>
+  <li><b>Notificações em tela cheia:</b> para mostrar a tela de leitura sobre a tela de bloqueio</li>
+  <li><b>Alarmes exatos:</b> para ler os eventos exatamente na hora</li>
   <li><b>Serviço em primeiro plano:</b> para ler os eventos de forma confiável em segundo plano</li>
-  <li><b>Faturamento do Google Play:</b> para a compra no App e para verificar se ela foi feita</li>
+  <li><b>Iniciar ao ligar:</b> para manter a leitura funcionando após reiniciar</li>
+  <li><b>Vibração:</b> para vibrar durante a leitura</li>
+  <li><b>Impedir a suspensão:</b> para que o dispositivo não entre em suspensão no meio de uma leitura ou de um cálculo do tempo de deslocamento</li>
+  <li><b>Faturamento do Google Play:</b> para a compra no App e a assinatura, e para verificar se foram feitas</li>
 </ul>
 
-<h2>4. Aviso sobre a leitura em voz alta</h2>
-<p>O App lê em voz alta o conteúdo dos eventos da sua agenda. Dependendo do ambiente, pessoas próximas podem ouvir o que é lido. Em locais públicos ou compartilhados, ajuste o volume ou use fones de ouvido.</p>
+<h2>6. Compras e assinaturas</h2>
+<ul>
+  <li>O App oferece uma compra única para a função de leitura e uma assinatura anual para a função de tempo de deslocamento. Ambas são feitas pelo Google Play, e os dados de pagamento são processados pelo Google.</li>
+  <li>O App se comunica com o Google Play apenas para verificar se a compra foi feita e se a assinatura está ativa (ao abrir a tela de configurações e duas vezes por dia durante a assinatura).</li>
+  <li>A data de início do teste e o status de compra são armazenados apenas no seu dispositivo.</li>
+  <li>Você pode cancelar a assinatura em “Assinaturas” no Google Play.</li>
+</ul>
 
-<h2>5. Compartilhamento com terceiros</h2>
-<p>O App não fornece informações dos usuários a terceiros para fins de publicidade ou marketing.</p>
+<h2>7. Aviso sobre a leitura em voz alta</h2>
+<p>O App lê em voz alta o conteúdo dos eventos da sua agenda. Dependendo do ambiente, pessoas próximas podem ouvir o que é lido. Ao usar o App em locais públicos ou espaços compartilhados, tenha consideração com os outros ajustando o volume ou usando fones de ouvido.</p>
 
-<h2>6. Crianças</h2>
+<h2>8. Divulgação a terceiros</h2>
+<p>O App não vende as informações dos usuários nem as fornece a terceiros para fins de publicidade ou marketing. As informações são enviadas ao Google apenas para as funções descritas nas seções 2 e 6.</p>
+
+<h2>9. Crianças</h2>
 <p>O App não coleta intencionalmente informações pessoais de crianças.</p>
 
-<h2>7. Alterações desta política</h2>
-<p>Esta política pode ser alterada sem aviso prévio devido a mudanças na legislação ou a novos recursos do App. A política revisada entra em vigor quando publicada nesta página.</p>
+<h2>10. Alterações nesta política</h2>
+<p>Esta política pode ser alterada sem aviso prévio devido a mudanças na legislação ou a novas funções do App. A política revisada entra em vigor quando é publicada nesta página.</p>
 
-<h2>8. Contato</h2>
-<p>Em caso de dúvidas sobre esta política, entre em contato:</p>
+<h2>11. Contato</h2>
+<p>Se tiver dúvidas sobre esta política, entre em contato:</p>
 <ul>
-  <li>Desenvolvedor: @さん</li>
+  <li>Desenvolvedor: desenvolvedor do YomiCal (pessoa física)</li>
   <li>E-mail: <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
 </ul>
 </article>

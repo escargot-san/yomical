@@ -51,52 +51,92 @@
 <main>
 <article class="doc">
 <h1>Politique de confidentialité</h1>
-<p class="updated">Dernière mise à jour : 28 octobre 2026</p>
-<p>YomiCal (l'« App ») est une application Android proposée par un développeur indépendant (le « Développeur »). Cette politique explique à quelles informations l'App accède et comment elles sont utilisées. En cas de divergence entre cette traduction et la <a href="privacy.html">version japonaise</a>, la version japonaise prévaut.</p>
+<p class="updated">Dernière mise à jour : 30 décembre 2026</p>
+<p>YomiCal (l'« App ») est une application Android proposée par un développeur indépendant (le « Développeur »). Cette politique explique à quelles informations l'App accède et comment elle les utilise, ce qu'elle envoie hors de l'appareil, et comment ces informations sont conservées et supprimées. En cas de divergence entre cette traduction et la <a href="privacy.html">version japonaise</a>, la version japonaise prévaut.</p>
 
-<h2>1. Informations consultées</h2>
+<h2>1. Informations auxquelles nous accédons</h2>
 <p>L'App accède aux informations suivantes :</p>
 <ul>
-  <li><b>Informations d'agenda :</b> l'App lit les données d'agenda de votre appareil Android (y compris les événements synchronisés depuis Google Agenda) afin de les lire à voix haute.</li>
-  <li><b>Notifications :</b> l'App utilise l'autorisation de notifications de l'appareil pour les alertes d'événements et la fonction de répétition.</li>
+  <li><b>Informations du calendrier :</b> l'App lit le titre, la date et l'heure, le lieu et la description des événements dans les données de calendrier de votre appareil Android (y compris les événements synchronisés avec Google Agenda) afin de les lire à voix haute et de vous prévenir.</li>
+  <li><b>Position (approximative) :</b> uniquement lorsque la fonction « Temps de trajet » utilise votre position actuelle comme point de départ, l'App obtient la position approximative de l'appareil. L'App ne demande pas l'autorisation de position précise. Si vous choisissez « Toujours autoriser », la position est aussi obtenue lorsque vous n'utilisez pas l'App (en arrière-plan) (section 2).</li>
+  <li><b>Points de départ que vous enregistrez :</b> les noms et adresses (ou noms de lieux) de votre domicile, de votre travail et d'autres lieux que vous saisissez pour calculer le temps de trajet.</li>
+  <li><b>État d'achat :</b> l'état de l'achat unique intégré à l'App et de l'abonnement, ainsi que la date de début de la période d'essai.</li>
+  <li><b>Notifications :</b> l'App utilise l'autorisation de notifications de l'appareil pour les rappels d'événements et la fonction de répétition.</li>
 </ul>
+<p>L'App ne collecte pas votre nom, votre adresse e-mail, votre numéro de téléphone, vos contacts ni les identifiants de l'appareil. Elle n'intègre aucun SDK publicitaire ni d'analyse.</p>
 
-<h2>2. Traitement des informations</h2>
+<h2>2. La position et la fonction de temps de trajet</h2>
+<p>« Prévenir plus tôt selon le temps de trajet » (disponible avec un abonnement ; désactivée par défaut) calcule le temps de trajet depuis votre point de départ jusqu'au lieu des événements qui en comportent un, et vous prévient aussi lorsqu'il est temps de partir.</p>
 <ul>
-  <li>Les informations d'agenda consultées par l'App sont traitées uniquement sur votre appareil et ne sont jamais envoyées ni stockées sur un serveur externe.</li>
-  <li>L'App ne partage aucune information avec le Développeur ni avec des tiers.</li>
-  <li>La synthèse vocale (TTS) utilise la fonction Android intégrée à votre appareil, et le contenu lu n'est pas envoyé à l'extérieur.</li>
-  <li>Les achats intégrés se font via Google Play. Les informations de paiement (comme le numéro de carte) sont traitées par Google et ne sont jamais reçues par le Développeur ni par l'App. L'App communique avec Google Play uniquement pour vérifier si l'achat a été effectué.</li>
-  <li>La date de début de l'essai et l'état de l'achat sont enregistrés uniquement sur votre appareil.</li>
+  <li><b>Pourquoi la position est utilisée :</b> uniquement pour calculer le temps de trajet depuis votre position actuelle et vous indiquer l'heure de départ. La position est obtenue, dès 3 heures avant le début de l'événement, seulement si vous activez « Utiliser la position actuelle » dans les réglages ou choisissez votre position actuelle avec le bouton « Départ » de la notification permanente.</li>
+  <li><b>Accès en arrière-plan :</b> l'heure de départ doit être recalculée selon vos événements même lorsque l'App n'est pas ouverte. C'est pourquoi, si vous autorisez la position « tout le temps », l'App obtient votre position actuelle même lorsque vous ne l'utilisez pas. Sinon, seule la position obtenue lors de la dernière ouverture de l'écran des réglages (dans les 30 minutes) est utilisée.</li>
+  <li><b>Informations envoyées à Google :</b> pour obtenir le temps de trajet et la distance, l'App envoie directement depuis votre appareil, via une connexion chiffrée (HTTPS), les informations suivantes à la Routes API (Google Maps Platform) fournie par Google LLC :
+    <ul>
+      <li>Point de départ : la latitude et la longitude de votre position actuelle, l'adresse d'un point de départ enregistré, ou le lieu de l'événement précédent (le texte saisi dans votre calendrier)</li>
+      <li>Destination : le lieu de l'événement (le texte saisi dans votre calendrier)</li>
+    </ul>
+    Le titre, la description, la date et l'heure ainsi que les participants de l'événement ne sont pas envoyés. L'App ne reçoit de Google que le temps de trajet et la distance. Les informations envoyées sont traitées conformément aux Règles de confidentialité de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Lors de la communication, Google reçoit les informations nécessaires à la connexion, comme votre adresse IP.</li>
+  <li><b>Rien n'est envoyé au Développeur :</b> votre position, vos adresses et les lieux de vos événements ne sont jamais envoyés aux serveurs du Développeur ni à aucun autre tiers (le Développeur ne dispose d'aucun serveur collectant des informations).</li>
 </ul>
 
-<h2>3. Autorisations</h2>
-<p>L'App utilise des autorisations Android aux fins suivantes :</p>
+<h2>3. Traitement des informations</h2>
+<ul>
+  <li>Les informations du calendrier sont traitées sur votre appareil. Seuls les lieux des événements sont envoyés à l'extérieur, lorsque vous utilisez la fonction de temps de trajet (section 2).</li>
+  <li>L'App ne partage aucune information avec le Développeur.</li>
+  <li>La synthèse vocale (TTS) utilise le moteur vocal configuré sur votre appareil (une fonction d'Android). L'App n'envoie pas le contenu lu à l'extérieur. Le traitement par le moteur vocal relève de la politique de son fournisseur.</li>
+  <li>Les achats intégrés et les abonnements s'effectuent via Google Play. Les informations de paiement (comme les numéros de carte) sont traitées par Google et ne sont jamais reçues par le Développeur ni par l'App (section 6).</li>
+</ul>
+
+<h2>4. Conservation sur l'appareil et suppression</h2>
+<ul>
+  <li>Les informations suivantes sont conservées uniquement dans l'espace de stockage privé de l'App sur votre appareil : les réglages ; les points de départ enregistrés ; la dernière position actuelle obtenue (une seule, remplacée par la plus récente ; celles de plus de 30 minutes ne sont pas utilisées) ; les résultats d'itinéraire (point de départ, destination, temps de trajet et distance ; la position actuelle est arrondie à environ 100 m, et les entrées sont supprimées lorsqu'elles ne sont plus utilisées, après 24 heures) ; le plan de départ de chaque événement ; la date de début de l'essai et l'état d'achat.</li>
+  <li>Si la sauvegarde Android est activée sur votre appareil, Android peut inclure ces réglages dans la sauvegarde de votre propre compte Google. Le Développeur ne peut pas en voir le contenu.</li>
+  <li><b>Comment les supprimer :</b> désinstaller l'App, ou effacer le stockage (les données) de l'App dans les paramètres Android, supprime toutes ces informations de l'appareil. Vous pouvez supprimer à tout moment les points de départ enregistrés dans « Points de départ » de l'écran des réglages.</li>
+  <li><b>Comment arrêter :</b> si vous désactivez « Prévenir plus tôt selon le temps de trajet » ou « Utiliser la position actuelle » dans l'écran des réglages, ou si vous réglez l'autorisation de position de l'App sur « Ne pas autoriser » dans les paramètres Android, l'App n'obtient plus votre position actuelle. Si vous désactivez « Prévenir plus tôt selon le temps de trajet », plus rien n'est envoyé à Google non plus.</li>
+</ul>
+
+<h2>5. Autorisations</h2>
+<p>L'App utilise les autorisations Android aux fins suivantes :</p>
 <ul>
   <li><b>Lire l'agenda :</b> pour récupérer les événements et les lire à voix haute</li>
-  <li><b>Publier et gérer les notifications :</b> pour les rappels d'événements et la fonction de répétition</li>
-  <li><b>Exécution au démarrage :</b> pour que la lecture continue après un redémarrage</li>
-  <li><b>Service de premier plan :</b> pour lire les événements de manière fiable en arrière-plan</li>
-  <li><b>Facturation Google Play :</b> pour l'achat intégré et pour vérifier s'il a été effectué</li>
+  <li><b>Position approximative :</b> pour calculer le temps de trajet à partir de votre position actuelle (l'App n'utilise pas l'autorisation de position précise)</li>
+  <li><b>Position en arrière-plan (« Toujours autoriser ») :</b> pour calculer l'heure de départ depuis votre position actuelle selon vos événements, même lorsque vous n'utilisez pas l'App. Toutes les autres fonctions marchent sans elle</li>
+  <li><b>Accès à Internet :</b> pour le calcul du temps de trajet (Google Routes API) et la vérification de l'état d'achat auprès de Google Play</li>
+  <li><b>Envoyer des notifications :</b> pour les rappels d'événements, la répétition et la notification permanente</li>
+  <li><b>Notifications en plein écran :</b> pour afficher l'écran de lecture par-dessus l'écran de verrouillage</li>
+  <li><b>Alarmes exactes :</b> pour lire les événements exactement à l'heure</li>
+  <li><b>Service au premier plan :</b> pour lire les événements de façon fiable en arrière-plan</li>
+  <li><b>Lancement au démarrage :</b> pour que la lecture continue après un redémarrage</li>
+  <li><b>Vibreur :</b> pour vibrer pendant la lecture</li>
+  <li><b>Empêcher la mise en veille :</b> pour que l'appareil ne se mette pas en veille au milieu d'une lecture ou d'un calcul du temps de trajet</li>
+  <li><b>Facturation Google Play :</b> pour l'achat intégré et l'abonnement, et pour vérifier s'ils ont été effectués</li>
 </ul>
 
-<h2>4. Remarque sur la lecture à voix haute</h2>
-<p>L'App lit à voix haute le contenu de vos événements d'agenda. Selon l'environnement, les personnes à proximité peuvent entendre ce qui est lu. Dans les lieux publics ou partagés, pensez à baisser le volume ou à utiliser des écouteurs.</p>
+<h2>6. Achats et abonnements</h2>
+<ul>
+  <li>L'App propose un achat unique pour la fonction de lecture et un abonnement annuel pour la fonction de temps de trajet. Les deux s'effectuent via Google Play, et les informations de paiement sont traitées par Google.</li>
+  <li>L'App communique avec Google Play uniquement pour vérifier si l'achat a été effectué et si l'abonnement est actif (à l'ouverture de l'écran des réglages, et deux fois par jour pendant l'abonnement).</li>
+  <li>La date de début de l'essai et l'état d'achat sont conservés uniquement sur votre appareil.</li>
+  <li>Vous pouvez résilier l'abonnement dans « Abonnements » de Google Play.</li>
+</ul>
 
-<h2>5. Communication à des tiers</h2>
-<p>L'App ne fournit pas d'informations sur les utilisateurs à des tiers à des fins publicitaires ou marketing.</p>
+<h2>7. Remarque sur la lecture à voix haute</h2>
+<p>L'App lit à voix haute le contenu des événements de votre calendrier. Selon votre environnement, les personnes à proximité peuvent entendre ce qui est lu. Dans les lieux publics ou les espaces partagés, merci de faire preuve de considération en réglant le volume ou en utilisant des écouteurs.</p>
 
-<h2>6. Enfants</h2>
-<p>L'App ne collecte pas sciemment d'informations personnelles concernant des enfants.</p>
+<h2>8. Communication à des tiers</h2>
+<p>L'App ne vend pas les informations des utilisateurs et ne les fournit pas à des tiers à des fins publicitaires ou marketing. Les informations ne sont envoyées à Google que pour les fonctions décrites aux sections 2 et 6.</p>
 
-<h2>7. Modifications de cette politique</h2>
-<p>Cette politique peut être modifiée sans préavis en raison d'évolutions législatives ou de nouvelles fonctions de l'App. La politique révisée prend effet dès sa publication sur cette page.</p>
+<h2>9. Enfants</h2>
+<p>L'App ne collecte pas sciemment d'informations personnelles auprès d'enfants.</p>
 
-<h2>8. Contact</h2>
+<h2>10. Modifications de cette politique</h2>
+<p>Cette politique peut être modifiée sans préavis en raison de changements législatifs ou de nouvelles fonctions de l'App. La politique révisée prend effet dès sa publication sur cette page.</p>
+
+<h2>11. Contact</h2>
 <p>Pour toute question sur cette politique, veuillez contacter :</p>
 <ul>
-  <li>Développeur: @さん</li>
-  <li>E-mail: <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
+  <li>Développeur : développeur de YomiCal (particulier)</li>
+  <li>E-mail : <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
 </ul>
 </article>
 </main>

@@ -51,51 +51,91 @@
 <main>
 <article class="doc">
 <h1>Datenschutzerklärung</h1>
-<p class="updated">Zuletzt aktualisiert: 28. Oktober 2026</p>
-<p>YomiCal (die „App“) ist eine Android-Anwendung eines privaten Entwicklers (der „Entwickler“). Diese Erklärung beschreibt, auf welche Informationen die App zugreift und wie sie verwendet werden. Bei Abweichungen zwischen dieser Übersetzung und der <a href="privacy.html">japanischen Fassung</a> ist die japanische Fassung maßgeblich.</p>
+<p class="updated">Zuletzt aktualisiert: 30. Dezember 2026</p>
+<p>YomiCal (die „App“) ist eine Android-Anwendung eines privaten Entwicklers (der „Entwickler“). Diese Erklärung beschreibt, auf welche Informationen die App zugreift und wie sie verwendet werden, was sie außerhalb des Geräts sendet und wie die Informationen gespeichert und gelöscht werden. Bei Abweichungen zwischen dieser Übersetzung und der <a href="privacy.html">japanischen Fassung</a> ist die japanische Fassung maßgeblich.</p>
 
-<h2>1. Informationen, auf die zugegriffen wird</h2>
+<h2>1. Informationen, auf die wir zugreifen</h2>
 <p>Die App greift auf folgende Informationen zu:</p>
 <ul>
-  <li><b>Kalenderdaten:</b> Die App liest die Kalenderdaten auf deinem Android-Gerät (einschließlich aus Google Kalender synchronisierter Termine), um sie vorzulesen.</li>
+  <li><b>Kalenderinformationen:</b> Die App liest Titel, Datum und Uhrzeit, Ort und Beschreibung von Terminen aus den Kalenderdaten Ihres Android-Geräts (einschließlich mit Google Kalender synchronisierter Termine), um sie vorzulesen und Sie zu benachrichtigen.</li>
+  <li><b>Standort (ungefähr):</b> Nur wenn die Funktion „Fahrzeit“ Ihren aktuellen Standort als Startort verwendet, ermittelt die App den ungefähren Standort des Geräts. Die App fordert keine Berechtigung für den genauen Standort an. Wenn Sie „Immer zulassen“ wählen, wird der Standort auch ermittelt, während Sie die App nicht verwenden (im Hintergrund) (Abschnitt 2).</li>
+  <li><b>Von Ihnen gespeicherte Startorte:</b> Namen und Adressen (oder Ortsnamen) Ihres Zuhauses, Ihrer Arbeit und anderer Orte, die Sie zur Berechnung der Fahrzeit eingeben.</li>
+  <li><b>Kaufstatus:</b> der Status des einmaligen In-App-Kaufs und des Abonnements sowie das Startdatum des Testzeitraums.</li>
   <li><b>Benachrichtigungen:</b> Die App nutzt die Benachrichtigungsberechtigung des Geräts für Terminbenachrichtigungen und die Schlummerfunktion.</li>
 </ul>
+<p>Die App erhebt weder Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer, Ihre Kontakte noch Gerätekennungen. Sie enthält keine Werbe- oder Analyse-SDKs.</p>
 
-<h2>2. Umgang mit Informationen</h2>
+<h2>2. Standort und die Fahrzeit-Funktion</h2>
+<p>„Je nach Fahrzeit früher erinnern“ (mit einem Abonnement verfügbar; standardmäßig aus) ermittelt für Termine mit Ortsangabe die Fahrzeit von Ihrem Startort zum Ort des Termins und erinnert Sie zusätzlich, wenn es Zeit zum Aufbrechen ist.</p>
 <ul>
-  <li>Die Kalenderdaten, auf die die App zugreift, werden ausschließlich auf deinem Gerät verarbeitet und nie an externe Server gesendet oder dort gespeichert.</li>
-  <li>Die App teilt keine Informationen mit dem Entwickler oder mit Dritten.</li>
-  <li>Die Sprachausgabe (TTS) nutzt die in dein Gerät integrierte Android-Funktion; der vorgelesene Inhalt wird nicht nach außen gesendet.</li>
-  <li>In-App-Käufe erfolgen über Google Play. Zahlungsdaten (z. B. Kartennummern) werden von Google verarbeitet und weder vom Entwickler noch von der App empfangen. Die App kommuniziert mit Google Play nur, um zu prüfen, ob der Kauf erfolgt ist.</li>
-  <li>Das Startdatum der Testphase und der Kaufstatus werden nur auf deinem Gerät gespeichert.</li>
+  <li><b>Wozu der Standort verwendet wird:</b> Nur um die Fahrzeit von Ihrem aktuellen Standort zu berechnen und Ihnen die Abfahrtszeit mitzuteilen. Der Standort wird ab 3 Stunden vor Terminbeginn nur ermittelt, wenn Sie in den Einstellungen „Aktuellen Standort verwenden“ einschalten oder über die Schaltfläche „Start“ in der dauerhaften Benachrichtigung Ihren aktuellen Standort wählen.</li>
+  <li><b>Zugriff im Hintergrund:</b> Die Abfahrtszeit muss passend zu Ihren Terminen auch dann neu berechnet werden, wenn die App nicht geöffnet ist. Wenn Sie den Standortzugriff „immer“ erlauben, ermittelt die App Ihren aktuellen Standort daher auch, während Sie sie nicht verwenden. Andernfalls wird nur der Standort verwendet, der beim letzten Öffnen des Einstellungsbildschirms ermittelt wurde (innerhalb von 30 Minuten).</li>
+  <li><b>An Google gesendete Informationen:</b> Um Fahrzeit und Entfernung zu ermitteln, sendet die App folgende Informationen direkt von Ihrem Gerät über eine verschlüsselte Verbindung (HTTPS) an die Routes API (Google Maps Platform) von Google LLC:
+    <ul>
+      <li>Startort: entweder Breiten- und Längengrad Ihres aktuellen Standorts, die Adresse eines gespeicherten Startorts oder der Ort des vorherigen Termins (der in Ihrem Kalender eingegebene Text)</li>
+      <li>Ziel: der Ort des Termins (der in Ihrem Kalender eingegebene Text)</li>
+    </ul>
+    Titel, Beschreibung, Datum und Uhrzeit sowie Teilnehmer des Termins werden nicht gesendet. Die App erhält von Google nur die Fahrzeit und die Entfernung. Die gesendeten Informationen werden gemäß der Datenschutzerklärung von Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) behandelt. Bei der Kommunikation erhält Google die für die Verbindung nötigen Informationen, etwa Ihre IP-Adresse.</li>
+  <li><b>Keine Übermittlung an den Entwickler:</b> Ihr Standort, Ihre Adressen und die Orte Ihrer Termine werden niemals an Server des Entwicklers oder an andere Dritte gesendet (der Entwickler betreibt keinen Server, der Informationen sammelt).</li>
 </ul>
 
-<h2>3. Berechtigungen</h2>
-<p>Die App verwendet Android-Berechtigungen zu folgenden Zwecken:</p>
+<h2>3. Umgang mit Informationen</h2>
+<ul>
+  <li>Kalenderinformationen werden auf Ihrem Gerät verarbeitet. Nach außen gesendet werden nur die Orte von Terminen, wenn Sie die Fahrzeit-Funktion nutzen (Abschnitt 2).</li>
+  <li>Die App teilt keine Informationen mit dem Entwickler.</li>
+  <li>Die Sprachausgabe (TTS) nutzt die auf Ihrem Gerät eingestellte Sprach-Engine (eine Android-Funktion). Die App sendet die vorgelesenen Inhalte nicht nach außen. Für die Verarbeitung durch die Sprach-Engine gilt die Richtlinie ihres Anbieters.</li>
+  <li>In-App-Käufe und Abonnements erfolgen über Google Play. Zahlungsdaten (z. B. Kartennummern) werden von Google verarbeitet und weder vom Entwickler noch von der App empfangen (Abschnitt 6).</li>
+</ul>
+
+<h2>4. Speicherung auf dem Gerät und Löschung</h2>
+<ul>
+  <li>Folgende Informationen werden nur im privaten Speicher der App auf Ihrem Gerät gespeichert: Einstellungen; gespeicherte Startorte; der zuletzt ermittelte aktuelle Standort (nur einer, der durch neuere überschrieben wird; ältere als 30 Minuten werden nicht verwendet); Routenergebnisse (Startort, Ziel, Fahrzeit und Entfernung; der aktuelle Standort wird auf etwa 100 m gerundet, und Einträge werden gelöscht, sobald sie nach 24 Stunden nicht mehr verwendet werden); der Abfahrtsplan je Termin; das Startdatum des Testzeitraums und der Kaufstatus.</li>
+  <li>Wenn die Android-Sicherung auf Ihrem Gerät aktiviert ist, kann Android diese Einstellungen in die Sicherung in Ihrem eigenen Google-Konto aufnehmen. Der Entwickler kann diese Inhalte nicht einsehen.</li>
+  <li><b>Löschen:</b> Durch Deinstallieren der App oder Löschen des Speichers (der Daten) der App in den Android-Einstellungen werden alle diese Informationen vom Gerät gelöscht. Gespeicherte Startorte können Sie jederzeit unter „Startorte“ im Einstellungsbildschirm löschen.</li>
+  <li><b>Beenden:</b> Wenn Sie im Einstellungsbildschirm „Je nach Fahrzeit früher erinnern“ oder „Aktuellen Standort verwenden“ ausschalten oder die Standortberechtigung der App in den Android-Einstellungen auf „Nicht zulassen“ setzen, ermittelt die App Ihren aktuellen Standort nicht mehr. Wenn Sie „Je nach Fahrzeit früher erinnern“ ausschalten, wird auch nichts mehr an Google gesendet.</li>
+</ul>
+
+<h2>5. Berechtigungen</h2>
+<p>Die App verwendet Android-Berechtigungen für folgende Zwecke:</p>
 <ul>
   <li><b>Kalender lesen:</b> um Termine abzurufen und vorzulesen</li>
-  <li><b>Benachrichtigungen senden und verwalten:</b> für Terminerinnerungen und die Schlummerfunktion</li>
-  <li><b>Beim Start ausführen:</b> damit das Vorlesen nach einem Neustart weiterläuft</li>
-  <li><b>Vordergrunddienst:</b> um Termine im Hintergrund zuverlässig vorzulesen</li>
-  <li><b>Google Play-Abrechnung:</b> für den In-App-Kauf und um zu prüfen, ob er erfolgt ist</li>
+  <li><b>Ungefährer Standort:</b> um die Fahrzeit mit Ihrem aktuellen Standort als Startort zu berechnen (die App verwendet keine Berechtigung für den genauen Standort)</li>
+  <li><b>Standort im Hintergrund („Immer zulassen“):</b> um die Abfahrtszeit von Ihrem aktuellen Standort passend zu Ihren Terminen auch dann zu berechnen, wenn Sie die App nicht verwenden. Alle anderen Funktionen funktionieren auch ohne</li>
+  <li><b>Internetzugriff:</b> für die Fahrzeitberechnung (Google Routes API) und die Prüfung des Kaufstatus bei Google Play</li>
+  <li><b>Benachrichtigungen senden:</b> für Terminerinnerungen, Schlummern und die dauerhafte Benachrichtigung</li>
+  <li><b>Vollbildbenachrichtigungen:</b> um den Vorlesebildschirm über dem Sperrbildschirm anzuzeigen</li>
+  <li><b>Exakte Wecker:</b> um Termine pünktlich vorzulesen</li>
+  <li><b>Vordergrunddienst:</b> um Termine zuverlässig im Hintergrund vorzulesen</li>
+  <li><b>Beim Start ausführen:</b> damit die Vorlesefunktion nach einem Neustart weiterläuft</li>
+  <li><b>Vibration:</b> um beim Vorlesen zu vibrieren</li>
+  <li><b>Ruhezustand verhindern:</b> damit das Gerät nicht mitten im Vorlesen oder in einer Fahrzeitberechnung in den Ruhezustand wechselt</li>
+  <li><b>Google Play-Abrechnung:</b> für den In-App-Kauf und das Abonnement sowie zur Prüfung, ob sie erfolgt sind</li>
 </ul>
 
-<h2>4. Hinweis zum Vorlesen</h2>
-<p>Die App liest den Inhalt deiner Kalendertermine laut vor. Je nach Umgebung können Personen in der Nähe mithören. Bitte reguliere an öffentlichen oder gemeinsam genutzten Orten die Lautstärke oder verwende Kopfhörer.</p>
+<h2>6. Käufe und Abonnements</h2>
+<ul>
+  <li>Die App bietet einen einmaligen Kauf für die Vorlesefunktion und ein Jahresabonnement für die Fahrzeit-Funktion. Beides erfolgt über Google Play, Zahlungsdaten werden von Google verarbeitet.</li>
+  <li>Die App kommuniziert mit Google Play nur, um zu prüfen, ob der Kauf erfolgt ist und ob das Abonnement aktiv ist (beim Öffnen des Einstellungsbildschirms und während eines Abonnements zweimal täglich).</li>
+  <li>Das Startdatum des Testzeitraums und der Kaufstatus werden nur auf Ihrem Gerät gespeichert.</li>
+  <li>Sie können das Abonnement unter „Abos“ in Google Play kündigen.</li>
+</ul>
 
-<h2>5. Weitergabe an Dritte</h2>
-<p>Die App gibt keine Nutzerdaten zu Werbe- oder Marketingzwecken an Dritte weiter.</p>
+<h2>7. Hinweis zum Vorlesen</h2>
+<p>Die App liest die Inhalte Ihrer Kalendertermine laut vor. Je nach Umgebung können Personen in der Nähe hören, was vorgelesen wird. Bitte nehmen Sie an öffentlichen Orten oder in gemeinsam genutzten Räumen Rücksicht, indem Sie die Lautstärke anpassen oder Kopfhörer verwenden.</p>
 
-<h2>6. Kinder</h2>
+<h2>8. Weitergabe an Dritte</h2>
+<p>Die App verkauft keine Nutzerinformationen und gibt sie nicht zu Werbe- oder Marketingzwecken an Dritte weiter. Informationen werden nur für die in den Abschnitten 2 und 6 beschriebenen Funktionen an Google gesendet.</p>
+
+<h2>9. Kinder</h2>
 <p>Die App erhebt wissentlich keine personenbezogenen Daten von Kindern.</p>
 
-<h2>7. Änderungen dieser Erklärung</h2>
-<p>Diese Erklärung kann aufgrund von Gesetzesänderungen oder neuen Funktionen der App ohne Vorankündigung geändert werden. Die geänderte Erklärung gilt ab ihrer Veröffentlichung auf dieser Seite.</p>
+<h2>10. Änderungen dieser Erklärung</h2>
+<p>Diese Erklärung kann aufgrund von Gesetzesänderungen oder neuen Funktionen der App ohne Vorankündigung geändert werden. Die geänderte Erklärung tritt mit der Veröffentlichung auf dieser Seite in Kraft.</p>
 
-<h2>8. Kontakt</h2>
-<p>Bei Fragen zu dieser Erklärung wende dich bitte an:</p>
+<h2>11. Kontakt</h2>
+<p>Bei Fragen zu dieser Erklärung wenden Sie sich bitte an:</p>
 <ul>
-  <li>Entwickler: @さん</li>
+  <li>Entwickler: Entwickler von YomiCal (Privatperson)</li>
   <li>E-Mail: <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
 </ul>
 </article>

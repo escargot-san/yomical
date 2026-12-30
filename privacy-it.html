@@ -51,51 +51,91 @@
 <main>
 <article class="doc">
 <h1>Informativa sulla privacy</h1>
-<p class="updated">Ultimo aggiornamento: 28 ottobre 2026</p>
-<p>YomiCal (l'«App») è un'applicazione Android offerta da uno sviluppatore privato (lo «Sviluppatore»). Questa informativa spiega a quali informazioni accede l'App e come vengono utilizzate. In caso di discrepanze tra questa traduzione e la <a href="privacy.html">versione giapponese</a>, prevale la versione giapponese.</p>
+<p class="updated">Ultimo aggiornamento: 30 dicembre 2026</p>
+<p>YomiCal (l'«App») è un'applicazione Android offerta da uno sviluppatore privato (lo «Sviluppatore»). Questa informativa spiega a quali informazioni accede l'App e come le usa, che cosa invia fuori dal dispositivo e come le informazioni vengono conservate ed eliminate. In caso di discrepanze tra questa traduzione e la <a href="privacy.html">versione giapponese</a>, prevale la versione giapponese.</p>
 
-<h2>1. Informazioni a cui si accede</h2>
+<h2>1. Informazioni a cui accediamo</h2>
 <p>L'App accede alle seguenti informazioni:</p>
 <ul>
-  <li><b>Informazioni del calendario:</b> l'App legge i dati del calendario del tuo dispositivo Android (inclusi gli eventi sincronizzati da Google Calendar) per leggerli ad alta voce.</li>
+  <li><b>Informazioni del calendario:</b> l'App legge titolo, data e ora, luogo e descrizione degli eventi dai dati del calendario del tuo dispositivo Android (inclusi gli eventi sincronizzati con Google Calendar) per leggerli ad alta voce e avvisarti.</li>
+  <li><b>Posizione (approssimativa):</b> solo quando la funzione «Tempo di spostamento» usa la tua posizione attuale come punto di partenza, l'App ottiene la posizione approssimativa del dispositivo. L'App non richiede l'autorizzazione alla posizione precisa. Se scegli «Consenti sempre», la posizione viene ottenuta anche quando non stai usando l'App (in background) (sezione 2).</li>
+  <li><b>Punti di partenza che registri:</b> i nomi e gli indirizzi (o nomi di luoghi) di casa, lavoro e altri luoghi che inserisci per calcolare il tempo di spostamento.</li>
+  <li><b>Stato di acquisto:</b> lo stato dell'acquisto unico in-app e dell'abbonamento, e la data di inizio del periodo di prova.</li>
   <li><b>Notifiche:</b> l'App usa l'autorizzazione alle notifiche del dispositivo per gli avvisi degli eventi e la funzione di posticipo.</li>
 </ul>
+<p>L'App non raccoglie il tuo nome, indirizzo e-mail, numero di telefono, contatti né identificatori del dispositivo. Non contiene SDK pubblicitari o di analisi.</p>
 
-<h2>2. Trattamento delle informazioni</h2>
+<h2>2. Posizione e la funzione del tempo di spostamento</h2>
+<p>«Avvisa prima in base al tempo di spostamento» (disponibile con un abbonamento; disattivata per impostazione predefinita) calcola il tempo di spostamento dal tuo punto di partenza al luogo degli eventi che ne hanno uno, e ti avvisa anche quando è ora di partire.</p>
 <ul>
-  <li>Le informazioni del calendario a cui accede l'App vengono elaborate solo sul tuo dispositivo e non vengono mai inviate né salvate su server esterni.</li>
-  <li>L'App non condivide alcuna informazione con lo Sviluppatore né con terzi.</li>
-  <li>La sintesi vocale (TTS) usa la funzione Android integrata nel dispositivo e il contenuto letto non viene inviato all'esterno.</li>
-  <li>Gli acquisti in-app avvengono tramite Google Play. I dati di pagamento (come il numero della carta) sono elaborati da Google e non vengono mai ricevuti dallo Sviluppatore né dall'App. L'App comunica con Google Play solo per verificare se l'acquisto è stato effettuato.</li>
-  <li>La data di inizio della prova e lo stato dell'acquisto vengono salvati solo sul tuo dispositivo.</li>
+  <li><b>Perché viene usata la posizione:</b> solo per calcolare il tempo di spostamento dalla tua posizione attuale e indicarti l'ora di partenza. La posizione viene ottenuta, da 3 ore prima dell'inizio dell'evento, solo se attivi «Usa la posizione attuale» nelle impostazioni o scegli la posizione attuale con il pulsante «Partenza» della notifica permanente.</li>
+  <li><b>Accesso in background:</b> l'ora di partenza deve essere ricalcolata in base ai tuoi eventi anche quando l'App non è aperta. Perciò, se consenti la posizione «sempre», l'App ottiene la tua posizione attuale anche quando non la stai usando. Altrimenti viene usata solo la posizione ottenuta l'ultima volta che hai aperto la schermata delle impostazioni (entro 30 minuti).</li>
+  <li><b>Informazioni inviate a Google:</b> per ottenere il tempo di spostamento e la distanza, l'App invia direttamente dal tuo dispositivo, tramite una connessione crittografata (HTTPS), le seguenti informazioni alla Routes API (Google Maps Platform) fornita da Google LLC:
+    <ul>
+      <li>Punto di partenza: la latitudine e longitudine della tua posizione attuale, l'indirizzo di un punto di partenza registrato o il luogo dell'evento precedente (il testo inserito nel calendario)</li>
+      <li>Destinazione: il luogo dell'evento (il testo inserito nel calendario)</li>
+    </ul>
+    Titolo, descrizione, data e ora e partecipanti dell'evento non vengono inviati. L'App riceve da Google solo il tempo di spostamento e la distanza. Le informazioni inviate sono trattate secondo le Norme sulla privacy di Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Durante la comunicazione, Google riceve le informazioni necessarie alla connessione, come il tuo indirizzo IP.</li>
+  <li><b>Nulla viene inviato allo Sviluppatore:</b> la tua posizione, i tuoi indirizzi e i luoghi degli eventi non vengono mai inviati ai server dello Sviluppatore né ad altri terzi (lo Sviluppatore non ha alcun server che raccolga informazioni).</li>
 </ul>
 
-<h2>3. Autorizzazioni</h2>
-<p>L'App usa le autorizzazioni Android per i seguenti scopi:</p>
+<h2>3. Trattamento delle informazioni</h2>
 <ul>
-  <li><b>Leggere il calendario:</b> per recuperare gli eventi e leggerli ad alta voce</li>
-  <li><b>Pubblicare e gestire le notifiche:</b> per i promemoria degli eventi e la funzione di posticipo</li>
-  <li><b>Esecuzione all'avvio:</b> per mantenere attiva la lettura dopo un riavvio</li>
+  <li>Le informazioni del calendario sono elaborate sul tuo dispositivo. All'esterno vengono inviati solo i luoghi degli eventi, quando usi la funzione del tempo di spostamento (sezione 2).</li>
+  <li>L'App non condivide alcuna informazione con lo Sviluppatore.</li>
+  <li>La sintesi vocale (TTS) usa il motore vocale impostato sul tuo dispositivo (una funzione di Android). L'App non invia all'esterno il contenuto letto. Il trattamento da parte del motore vocale è regolato dalla politica del suo fornitore.</li>
+  <li>Gli acquisti in-app e gli abbonamenti avvengono tramite Google Play. I dati di pagamento (come i numeri di carta) sono elaborati da Google e non vengono mai ricevuti dallo Sviluppatore né dall'App (sezione 6).</li>
+</ul>
+
+<h2>4. Conservazione sul dispositivo ed eliminazione</h2>
+<ul>
+  <li>Le seguenti informazioni sono conservate solo nella memoria privata dell'App sul tuo dispositivo: impostazioni; punti di partenza registrati; l'ultima posizione attuale ottenuta (una sola, sovrascritta dalla più recente; quelle più vecchie di 30 minuti non vengono usate); risultati dei percorsi (punto di partenza, destinazione, tempo di spostamento e distanza; la posizione attuale è arrotondata a circa 100 m, e le voci vengono eliminate quando non sono più usate, dopo 24 ore); il piano di partenza di ogni evento; la data di inizio della prova e lo stato di acquisto.</li>
+  <li>Se il backup di Android è attivo sul tuo dispositivo, Android può includere queste impostazioni nel backup del tuo Account Google. Lo Sviluppatore non può vederne il contenuto.</li>
+  <li><b>Come eliminarle:</b> disinstallando l'App, o cancellando lo spazio di archiviazione (i dati) dell'App nelle impostazioni di Android, tutte queste informazioni vengono eliminate dal dispositivo. Puoi eliminare in qualsiasi momento i punti di partenza registrati in «Punti di partenza» nella schermata delle impostazioni.</li>
+  <li><b>Come interrompere:</b> se disattivi «Avvisa prima in base al tempo di spostamento» o «Usa la posizione attuale» nella schermata delle impostazioni, oppure imposti l'autorizzazione alla posizione dell'App su «Non consentire» nelle impostazioni di Android, l'App non ottiene più la tua posizione attuale. Se disattivi «Avvisa prima in base al tempo di spostamento», non viene più inviato nulla nemmeno a Google.</li>
+</ul>
+
+<h2>5. Autorizzazioni</h2>
+<p>L'App usa le autorizzazioni di Android per i seguenti scopi:</p>
+<ul>
+  <li><b>Lettura del calendario:</b> per ottenere gli eventi e leggerli ad alta voce</li>
+  <li><b>Posizione approssimativa:</b> per calcolare il tempo di spostamento usando la posizione attuale come punto di partenza (l'App non usa l'autorizzazione alla posizione precisa)</li>
+  <li><b>Posizione in background («Consenti sempre»):</b> per calcolare l'ora di partenza dalla posizione attuale in base ai tuoi eventi anche quando non usi l'App. Tutte le altre funzioni funzionano anche senza</li>
+  <li><b>Accesso a Internet:</b> per il calcolo del tempo di spostamento (Google Routes API) e per verificare lo stato di acquisto con Google Play</li>
+  <li><b>Invio di notifiche:</b> per i promemoria degli eventi, il posticipo e la notifica permanente</li>
+  <li><b>Notifiche a schermo intero:</b> per mostrare la schermata di lettura sopra la schermata di blocco</li>
+  <li><b>Sveglie esatte:</b> per leggere gli eventi esattamente all'ora prevista</li>
   <li><b>Servizio in primo piano:</b> per leggere gli eventi in modo affidabile in background</li>
-  <li><b>Fatturazione Google Play:</b> per l'acquisto in-app e per verificare se è stato effettuato</li>
+  <li><b>Avvio all'accensione:</b> per mantenere attiva la lettura dopo un riavvio</li>
+  <li><b>Vibrazione:</b> per vibrare durante la lettura</li>
+  <li><b>Impedire la sospensione:</b> per evitare che il dispositivo vada in sospensione durante una lettura o un calcolo del tempo di spostamento</li>
+  <li><b>Fatturazione Google Play:</b> per l'acquisto in-app e l'abbonamento, e per verificare se sono stati effettuati</li>
 </ul>
 
-<h2>4. Avvertenza sulla lettura ad alta voce</h2>
-<p>L'App legge ad alta voce il contenuto degli eventi del tuo calendario. A seconda dell'ambiente, le persone vicine potrebbero sentire ciò che viene letto. In luoghi pubblici o condivisi, regola il volume o usa gli auricolari.</p>
+<h2>6. Acquisti e abbonamenti</h2>
+<ul>
+  <li>L'App offre un acquisto unico per la funzione di lettura e un abbonamento annuale per la funzione del tempo di spostamento. Entrambi avvengono tramite Google Play e i dati di pagamento sono elaborati da Google.</li>
+  <li>L'App comunica con Google Play solo per verificare se l'acquisto è stato effettuato e se l'abbonamento è attivo (all'apertura della schermata delle impostazioni e due volte al giorno durante l'abbonamento).</li>
+  <li>La data di inizio della prova e lo stato di acquisto sono conservati solo sul tuo dispositivo.</li>
+  <li>Puoi annullare l'abbonamento in «Abbonamenti» di Google Play.</li>
+</ul>
 
-<h2>5. Comunicazione a terzi</h2>
-<p>L'App non fornisce informazioni degli utenti a terzi per scopi pubblicitari o di marketing.</p>
+<h2>7. Avvertenza sulla lettura ad alta voce</h2>
+<p>L'App legge ad alta voce il contenuto degli eventi del tuo calendario. A seconda dell'ambiente, le persone vicine potrebbero sentire ciò che viene letto. Quando usi l'App in luoghi pubblici o spazi condivisi, abbi riguardo per gli altri regolando il volume o usando gli auricolari.</p>
 
-<h2>6. Minori</h2>
-<p>L'App non raccoglie consapevolmente informazioni personali di minori.</p>
+<h2>8. Comunicazione a terzi</h2>
+<p>L'App non vende le informazioni degli utenti né le fornisce a terzi per scopi pubblicitari o di marketing. Le informazioni vengono inviate a Google solo per le funzioni descritte nelle sezioni 2 e 6.</p>
 
-<h2>7. Modifiche all'informativa</h2>
-<p>Questa informativa può essere modificata senza preavviso a seguito di cambiamenti normativi o di nuove funzioni dell'App. L'informativa aggiornata entra in vigore al momento della pubblicazione su questa pagina.</p>
+<h2>9. Minori</h2>
+<p>L'App non raccoglie consapevolmente informazioni personali da minori.</p>
 
-<h2>8. Contatti</h2>
+<h2>10. Modifiche a questa informativa</h2>
+<p>Questa informativa può essere modificata senza preavviso a causa di cambiamenti normativi o di nuove funzioni dell'App. L'informativa modificata entra in vigore nel momento in cui viene pubblicata su questa pagina.</p>
+
+<h2>11. Contatti</h2>
 <p>Per domande su questa informativa, contatta:</p>
 <ul>
-  <li>Sviluppatore: @さん</li>
+  <li>Sviluppatore: sviluppatore di YomiCal (privato)</li>
   <li>E-mail: <a href="mailto:escargot.san@gmail.com">escargot.san@gmail.com</a></li>
 </ul>
 </article>
